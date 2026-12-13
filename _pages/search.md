@@ -1,10 +1,10 @@
 ---
 layout: single
-title: "搜索本站"
+title: "搜尋本站"
 permalink: /search/
 ---
 
-<h2>🔍 搜索本站內容</h2>
+<h2>🔍 搜尋本站內容</h2>
 
 <input type="text" id="search-box" placeholder="輸入關鍵字..." style="width:100%;padding:10px;font-size:16px;margin-bottom:20px;">
 
@@ -51,13 +51,13 @@ permalink: /search/
         docs = Array.isArray(data) ? data : [];
       })
       .catch(function () {
-        status.textContent = '搜索索引載入失敗，請稍後再試。';
+        status.textContent = '搜尋索引載入失敗，請稍後再試。';
       });
 
     box.addEventListener('input', function () {
       var query = box.value.trim().toLowerCase();
       if (!query) { render([], ''); return; }
-      if (!docs) { status.textContent = '搜索索引載入中…'; return; }
+      if (!docs) { status.textContent = '搜尋索引載入中…'; return; }
       var terms = query.split(/\s+/).filter(Boolean);
       var hits = docs.filter(function (doc) {
         var haystack = ((doc.title || '') + ' ' + (doc.content || '')).toLowerCase();

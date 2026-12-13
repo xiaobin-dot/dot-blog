@@ -3,6 +3,7 @@ layout: home
 author_profile: true
 header:
   overlay_color: "#333"
+  overlay_filter: 0.55
   overlay_image: "/assets/images/unsplash-bg.jpg"
 title: "歡迎來到我的博客首頁"
 excerpt: "記錄思考、創作與探索的足跡。"
@@ -41,17 +42,17 @@ robots: "noindex, nofollow"
 {% assign last_updated = last_post.last_modified_at | default: last_post.date | date: "%Y-%m-%d" %}
 {% assign total_read_time = total_words | divided_by: 350.0 | ceil %}
 
-<p style="margin:5px 0; color:#666;">📝 文章總數：<strong>{{ post_count }}</strong> 篇</p>
-<p style="margin:5px 0; color:#666;">✍️ 全站總字數：<strong>{{ total_words | number_with_delimiter }}</strong> 字</p>
+<p style="margin:5px 0; color:#444;">📝 文章總數：<strong>{{ post_count }}</strong> 篇</p>
+<p style="margin:5px 0; color:#444;">✍️ 全站總字數：<strong>{{ total_words | number_with_delimiter }}</strong> 字</p>
 
 {% if post_count > 0 %}
   {% assign avg_words = total_words | divided_by: post_count %}
-  <p style="margin:5px 0; color:#666;">📈 平均每篇文章字數：<strong>{{ avg_words | round }}</strong> 字</p>
+  <p style="margin:5px 0; color:#444;">📈 平均每篇文章字數：<strong>{{ avg_words | round }}</strong> 字</p>
 {% endif %}
 
-<p style="margin:5px 0; color:#666;">⏱️ 全站總閱讀時間：約 <strong>{{ total_read_time }}</strong> 分鐘</p>
-<p style="margin:5px 0; color:#666;">📂 分類數：<strong>{{ total_categories }}</strong> 個</p>
-<p style="margin:5px 0; color:#666;">🕒 最近更新：<strong>{{ last_updated }}</strong></p>
+<p style="margin:5px 0; color:#444;">⏱️ 全站總閱讀時間：約 <strong>{{ total_read_time }}</strong> 分鐘</p>
+<p style="margin:5px 0; color:#444;">📂 分類數：<strong>{{ total_categories }}</strong> 個</p>
+<p style="margin:5px 0; color:#444;">🕒 最近更新：<strong>{{ last_updated }}</strong></p>
 </div>
 <!-- ====== End 全站統計資訊 ====== -->
 
