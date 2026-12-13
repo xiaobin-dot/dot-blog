@@ -219,3 +219,13 @@ body.dos-theme #control-buttons button {
     border: 1px solid #00ff00;
     border-radius: 0;
 }
+
+/* 可讀性修正：卡片加半透明底，避免文字疊在背景圖上 */
+#main-container > div {
+    background: rgba(255,255,255,.88);
+    border-radius: 10px;
+    padding: 1em;
+}
+body.night-mode #main-container > div {
+    background: rgba(0,0,0,.65);
+}

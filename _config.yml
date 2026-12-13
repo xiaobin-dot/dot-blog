@@ -1,9 +1,9 @@
 # 待改：換成新站的標題
-title: 你的新博客名称
+title: 你的新博客名稱
 # 待改：換成新站的描述
 description: >-
-  这是你的 Minimal Mistakes 博客描述。
-  用于记录你的想法、学习和生活。
+  這是你的 Minimal Mistakes 博客描述。
+  用於記錄你的想法、學習和生活。
 baseurl: ""
 # 上傳前必改：改成新站的正式網址
 url: "https://xxyzyh-code.github.io"
@@ -11,7 +11,7 @@ url: "https://xxyzyh-code.github.io"
 remote_theme: "mmistakes/minimal-mistakes@4.28.1"
 
 minimal_mistakes_skin: "default"
-locale: "zh-CN"
+locale: "zh-TW"
 timezone: "Asia/Shanghai"
 
 plugins:
@@ -42,29 +42,29 @@ exclude:
 
 author:
   xxyzyh:
-    name: "小写博客主人"
+    name: "小寫博客主人"
     avatar: "/assets/images/avatar.jpg"
-    bio: "一个热爱写作和分享的个人博客作者。"
-    location: "中国"
-    # 待填：新帳戶的社群連結（GitHub / Twitter 等），填好後取消註解
+    bio: "一個熱愛寫作和分享的個人博客作者。"
+    location: "中國"
+    # 待填：新帳戶的社羣連結（GitHub / Twitter 等），填好後取消註解
     # links:
     #   - label: "GitHub"
     #     url: "https://github.com/你的新帳戶"
 
 defaults:
-  # 1. 针对所有文章 (posts) 设置默认封锁
+  # 1. 針對所有文章 (posts) 設置默認封鎖
   - scope:
       path: ""
       type: "posts"
     values:
       layout: single
       author_profile: true
-      # 🚀 封锁文章的核心：
+      # 🚀 封鎖文章的核心：
       robots: "noindex, nofollow" 
       seo:
         noindex: true
         
-  # 2. 针对所有页面 (pages) 设置默认封锁 (包括 /about/, /tags/ 等)
+  # 2. 針對所有頁面 (pages) 設置默認封鎖 (包括 /about/, /tags/ 等)
   - scope:
       path: ""
       type: "pages"
@@ -76,11 +76,11 @@ defaults:
       seo:
         noindex: true
 
-  # 3. 针对所有文件 (包括您的首页 index.md)
+  # 3. 針對所有文件 (包括您的首頁 index.md)
   - scope:
       path: ""
     values:
-      # 这里可以保留或删除原有的设置
+      # 這裏可以保留或刪除原有的設置
       layout: single
       author_profile: true
 
@@ -92,7 +92,7 @@ markdown: kramdown
 highlighter: rouge
 
 # ---------------------------------------------
-# 站内搜索设置（纯前端，无需插件）
+# 站內搜索設置（純前端，無需插件）
 # ---------------------------------------------
 search: true
 search_full_content: true

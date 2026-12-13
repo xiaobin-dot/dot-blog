@@ -30,13 +30,13 @@ noindex: true
           {{ content }}
 
           {% comment %}
-            核心逻辑：只有在 layout 为 single 且不是 /about/、/contact/ 或 /clock/ 页面时，才计算并显示元数据
+            核心邏輯：只有在 layout 爲 single 且不是 /about/、/contact/ 或 /clock/ 頁面時，才計算並顯示元數據
           {% endcomment %}
           {% if page.layout == "single" %}
             {% unless page.url contains "/about/" or page.url contains "/contact/" or page.url contains "/clock/" %}
 
               {% assign text_to_count = content | strip_html | strip_newlines | replace: "&nbsp;", " " %}
-              {% comment %} 核心清理逻辑：移除所有非中英文字符以得到最准确的字数 {% endcomment %}
+              {% comment %} 核心清理邏輯：移除所有非中英文字符以得到最準確的字數 {% endcomment %}
               {% assign text_clean = text_to_count | remove: " " | remove: "	" %}
               {% assign text_clean = text_clean | remove: "*" | remove: "-" | remove: "`" | remove: ">" | remove: "#" %}
               {% assign text_clean = text_clean | remove: "，" | remove: "。" | remove: "：" | remove: "；" | remove: "？" | remove: "！" | remove: "、" | remove: "（" | remove: "）" | remove: "《" | remove: "》" %}
@@ -45,8 +45,8 @@ noindex: true
               {% assign final_word_count = text_clean | size %}
               {% assign reading_time = final_word_count | divided_by:350.0 | ceil %}
 
-              <p style="color:#888; font-size:0.9em; margin-top: 20px;">
-                📅&nbsp;发布日期：{{ page.date | date: "%Y-%m-%d" }} &nbsp;|&nbsp; 📝&nbsp;字數：{{ final_word_count }} 字 &nbsp;|&nbsp; ⏱️&nbsp;閱讀時間：約 {{ reading_time }} 分鐘
+              <p style="color:#555; font-size:0.9em; margin-top: 20px;">
+                📅&nbsp;發佈日期：{{ page.date | date: "%Y-%m-%d" }} &nbsp;|&nbsp; 📝&nbsp;字數：{{ final_word_count }} 字 &nbsp;|&nbsp; ⏱️&nbsp;閱讀時間：約 {{ reading_time }} 分鐘
               </p>
 
             {% endunless %}

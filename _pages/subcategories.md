@@ -1,13 +1,13 @@
 ---
 layout: archive
-title: "二级分类"
+title: "二級分類"
 permalink: /subcategories/
 robots: "noindex, nofollow" 
 seo:
   noindex: true
 ---
 
-<h1>📂 二级分类</h1>
+<h1>📂 二級分類</h1>
 
 {% assign all_posts = site.posts | sort: 'date' | reverse %}
 {% assign all_subcategories = "" | split: "" %}

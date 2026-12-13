@@ -1,21 +1,21 @@
 ---
-title: "欢迎来到我的测试文"
-excerpt: "这是使用 Minimal Mistakes 主题写下的测试文章。"
+title: "歡迎來到我的測試文"
+excerpt: "這是使用 Minimal Mistakes 主題寫下的測試文章。"
 date: 2025-10-02
 last_modified_at: 2025-10-02
 layout: single
-categories: [音乐, 阅读]   # 一级分类
-subcategories:             # 二级分类
-  - 流行音乐
-  - 纯音乐
+categories: [音樂, 閱讀]   # 一級分類
+subcategories:             # 二級分類
+  - 流行音樂
+  - 純音樂
 tags:
-  - 测试
-  - 文学创作
+  - 測試
+  - 文學創作
 permalink: /my-test-post/
 author: xxyzyh
 author_profile: true
 toc: true
-toc_label: "文章目录"
+toc_label: "文章目錄"
 toc_icon: "list"
 header:
   overlay_color: "#000"
@@ -27,9 +27,9 @@ Hello, World — This is my test blog post.
 
 恭喜 🎉！你的 Jekyll 博客已經成功運行。  
 
-## 核心目录结构
+## 核心目錄結構
 
-- `_config.yml`：网站的配置中心  
+- `_config.yml`：網站的配置中心  
 - `_posts/`：存放你的 Markdown 格式文章  
 
-> 小贴士：写完一篇新文章后，记得命名规则要是 `YYYY-MM-DD-文章名.md`。
+> 小貼士：寫完一篇新文章後，記得命名規則要是 `YYYY-MM-DD-文章名.md`。

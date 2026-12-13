@@ -1,13 +1,13 @@
 ---
 layout: archive
-title: "分类"
+title: "分類"
 permalink: /categories/
 robots: "noindex, nofollow" 
 seo:
   noindex: true
 ---
 
-<h1>📂 一级分类</h1>
+<h1>📂 一級分類</h1>
 
 {% assign all_posts = site.posts | sort: 'date' | reverse %}
 {% assign all_categories = "" | split: "" %}

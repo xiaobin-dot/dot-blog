@@ -35,7 +35,7 @@
       </div>
     {% endif %}
 
-<!-- 页脚容器仍保留 Liquid，但 JS 会动态移除 -->
+<!-- 頁腳容器仍保留 Liquid，但 JS 會動態移除 -->
 <div id="footer" class="page__footer">
   <footer>
     {% include footer/custom.html %}
@@ -43,7 +43,7 @@
   </footer>
 </div>
 
-<!-- 动态移除页脚块 -->
+<!-- 動態移除頁腳塊 -->
 <script>
   document.addEventListener("DOMContentLoaded", function() {
     const footerContainer = document.getElementById('footer') || document.querySelector('.site-footer');
@@ -52,9 +52,9 @@
       placeholder.id = 'footer-placeholder';
       placeholder.style.background = 'transparent';
 
-      // 根据屏幕高度计算占位高度
+      // 根據屏幕高度計算佔位高度
       const screenHeight = window.innerHeight;
-      // 占位高度为屏幕高度的 10%，最小 50px，最大 120px
+      // 佔位高度爲屏幕高度的 10%，最小 50px，最大 120px
       const height = Math.min(Math.max(screenHeight * 0.1, 50), 120);
       placeholder.style.height = height + 'px';
 
@@ -132,7 +132,7 @@
         console.log("程式夥伴: 遊戲化模組已在 Base Layout 中啟動。");
         
         //===========================================
-        // 程式夥伴: 遊戲化儀表板展開/收起與狀態保存邏輯 (START)
+        // 程式夥伴: 遊戲化儀錶板展開/收起與狀態保存邏輯 (START)
         // ===========================================
         document.addEventListener('DOMContentLoaded', () => {
             const headerToggle = document.getElementById('game-header-toggle');
@@ -187,9 +187,16 @@
                 if (!modal || !checkinBtn || !messageEl || !daysDisplayEl) return;
 
                 const status = getCheckInStatus();
+                const todayStr = new Date().toLocaleDateString('en-CA');
+                let dismissedToday = false;
+                try { dismissedToday = localStorage.getItem('checkin_modal_dismissed') === todayStr; } catch (e) {}
+                const dismissModal = () => {
+                    modal.style.display = 'none';
+                    try { localStorage.setItem('checkin_modal_dismissed', todayStr); } catch (e) {}
+                };
                 daysDisplayEl.textContent = status.consecutiveDays;
 
-                if (status.canCheckIn) {
+                if (status.canCheckIn && !dismissedToday) {
                     messageEl.textContent = '';
                     messageEl.appendChild(document.createTextNode(
                       `今天是你連續關注我的博客網站的第 `));
@@ -210,15 +217,14 @@
                 }
 
                 checkinBtn.addEventListener('click', () => {
-                    if (addCheckInScore()) modal.style.display = 'none';
+                    if (addCheckInScore()) dismissModal();
                 });
-                if (closeBtn) {
-                    closeBtn.addEventListener('click', () => {
-                        modal.style.display = 'none';
-                    });
-                }
+                if (closeBtn) closeBtn.addEventListener('click', dismissModal);
                 window.addEventListener('click', (event) => {
-                    if (event.target === modal) modal.style.display = 'none';
+                    if (event.target === modal) dismissModal();
+                });
+                window.addEventListener('keydown', (event) => {
+                    if (event.key === 'Escape' && modal.style.display === 'block') dismissModal();
                 });
             }, 500); // 延遲 500ms 確保數據模型已載入
         }
@@ -472,7 +478,8 @@
 
     .checkin-content {
         background-color: #fefefe;
-        margin: 15% auto; /* 置中 */
+        margin: 15vh auto; /* 置中 */
+        box-sizing: border-box;
         padding: 25px;
         border: 1px solid #888;
         width: 80%; /* 寬度 */
@@ -484,7 +491,7 @@
     }
 
     .close-btn {
-        color: #aaa;
+        color: #555;
         float: right;
         font-size: 28px;
         font-weight: bold;
@@ -523,7 +530,7 @@
         font-size: 14px;
         color: #666;
     }
-          /* 🎯 新增/修正：遊戲化儀表板的折疊圖標樣式 */
+          /* 🎯 新增/修正：遊戲化儀錶板的折疊圖標樣式 */
     .gamification-dashboard .header {
         cursor: pointer; /* 讓使用者知道可以點擊 */
         user-select: none;

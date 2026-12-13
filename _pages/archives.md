@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "文章存档"
+title: "文章存檔"
 permalink: /archives/
 ---
 

@@ -280,3 +280,26 @@ body {
     --accent-hover: #C62828;
 }
 
+
+/* 可讀性修正：次要文字加深、搜尋覆蓋層加底、時鐘卡片加遮罩 */
+.archive__item-excerpt, .page__meta, .archive__subtitle { color: #444 !important; }
+.search-content {
+    background: rgba(255,255,255,.97);
+    color: #222;
+    padding: 1em;
+    border-radius: 8px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.25);
+}
+.search-content input[type="search"], .search-content .search-input {
+    border: 2px solid #666 !important;
+    background: #fff;
+    color: #222;
+}
+#weather-info, .clock-card, .timer-section {
+    background: rgba(255,255,255,.88);
+    border-radius: 8px;
+    padding: .75em;
+}
+body.night-mode #weather-info, body.dark-theme #weather-info {
+    background: rgba(0,0,0,.65);
+}

@@ -4,9 +4,9 @@ title: "搜索本站"
 permalink: /search/
 ---
 
-<h2>🔍 搜索本站内容</h2>
+<h2>🔍 搜索本站內容</h2>
 
-<input type="text" id="search-box" placeholder="输入关键字..." style="width:100%;padding:10px;font-size:16px;margin-bottom:20px;">
+<input type="text" id="search-box" placeholder="輸入關鍵字..." style="width:100%;padding:10px;font-size:16px;margin-bottom:20px;">
 
 <ul id="search-results"></ul>
 <p id="search-status"></p>
@@ -27,7 +27,7 @@ permalink: /search/
       results.textContent = '';
       if (!query) { status.textContent = ''; return; }
       if (items.length === 0) {
-        status.textContent = '😢 没有找到匹配的结果。';
+        status.textContent = '😢 沒有找到匹配的結果。';
         return;
       }
       status.textContent = '';
@@ -51,13 +51,13 @@ permalink: /search/
         docs = Array.isArray(data) ? data : [];
       })
       .catch(function () {
-        status.textContent = '搜索索引载入失败，请稍后再试。';
+        status.textContent = '搜索索引載入失敗，請稍後再試。';
       });
 
     box.addEventListener('input', function () {
       var query = box.value.trim().toLowerCase();
       if (!query) { render([], ''); return; }
-      if (!docs) { status.textContent = '搜索索引载入中…'; return; }
+      if (!docs) { status.textContent = '搜索索引載入中…'; return; }
       var terms = query.split(/\s+/).filter(Boolean);
       var hits = docs.filter(function (doc) {
         var haystack = ((doc.title || '') + ' ' + (doc.content || '')).toLowerCase();

@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "标签索引"
+title: "標籤索引"
 permalink: /tags/
 ---
 

@@ -139,3 +139,24 @@
 .game-notification.achievement {
     background-color: #dc3545; /* 紅色徽章 */
 }
+
+/* 手機版：積分條貼齊左右、標頭不擠壓換行、頁面底部留白避免遮擋 */
+@media (max-width: 600px) {
+    .gamification-dashboard {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+    }
+    .gamification-dashboard .header {
+        font-size: 0.85em;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+    .gamification-dashboard .header > span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    body { padding-bottom: 76px; }
+}
