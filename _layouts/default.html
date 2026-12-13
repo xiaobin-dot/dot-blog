@@ -348,8 +348,19 @@
     // PWA 安裝提示邏輯
     let deferredPrompt;
     const installBtn = document.getElementById('install-btn');
+    // 已安裝判斷：以 App 模式開啟（standalone）、或曾透過按鈕完成安裝
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    let pwaInstalled = isStandalone;
+    try { if (localStorage.getItem('pwa_installed') === '1') pwaInstalled = true; } catch (e) {}
+    if (pwaInstalled && installBtn) installBtn.style.display = 'none';
+    window.addEventListener('appinstalled', () => {
+        pwaInstalled = true;
+        try { localStorage.setItem('pwa_installed', '1'); } catch (e) {}
+        if (installBtn) installBtn.style.display = 'none';
+    });
 
     window.addEventListener('beforeinstallprompt', (e) => {
+        if (pwaInstalled) return;
         // 阻止 Chrome/Edge/Firefox 自動彈出提示
         e.preventDefault(); 
         
@@ -372,6 +383,8 @@
 
                 deferredPrompt.userChoice.then((choiceResult) => {
                     if (choiceResult.outcome === 'accepted') {
+                        pwaInstalled = true;
+                        try { localStorage.setItem('pwa_installed', '1'); } catch (e) {}
                         console.log('用戶接受安裝 PWA');
                     } else {
                         console.log('用戶拒絕安裝 PWA');
