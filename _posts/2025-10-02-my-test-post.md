@@ -4,7 +4,7 @@ excerpt: "這是使用 Minimal Mistakes 主題寫下的測試文章。"
 date: 2025-10-02
 last_modified_at: 2025-10-02
 layout: single
-categories: [音樂, 閱讀]   # 一級分類
+categories: [音樂]   # 一級分類（每篇文章只歸一個）
 subcategories:             # 二級分類
   - 流行音樂
   - 純音樂

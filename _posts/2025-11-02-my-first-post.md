@@ -7,7 +7,7 @@ layout: single
 categories:
   - 隨筆
 subcategories:
-  - 流行音樂
+  - 生活雜談
 tags:
   - Jekyll
   - 博客搭建

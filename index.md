@@ -102,7 +102,7 @@ const posts = {{ posts_json | replace: '<', '\u003c' }};
 
 const catMap={};
 posts.forEach(post=>{
-  post.categories.forEach(cat=>{
+  post.categories.slice(0,1).forEach(cat=>{ // 一篇文章只歸一個一級分類
     if(!catMap[cat]) catMap[cat]={};
     post.subcategories.forEach(subcat=>{
       if(!catMap[cat][subcat]) catMap[cat][subcat]=[];
