@@ -7,7 +7,7 @@ baseurl: ""
 # 上傳前必改：改成新站的正式網址
 url: "https://dot-blog.pages.dev"
 
-remote_theme: "mmistakes/minimal-mistakes@4.28.1"
+remote_theme: "mmistakes/minimal-mistakes@81f00a619fafea2f2d457da8be4788edf06a90be" # 4.28.1 pinned by commit
 
 minimal_mistakes_skin: "default"
 locale: "zh-TW"
