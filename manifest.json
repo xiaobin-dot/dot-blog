@@ -1,0 +1,31 @@
+{
+  "name": "小写博客主人",
+  "short_name": "博客",
+  "start_url": ".",
+  "scope": ".",
+  "id": ".",
+  "lang": "zh-CN",
+  "description": "这是一个由 Jekyll 构建的静态博客应用",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#333333",
+  "icons": [
+    {
+      "src": "assets/images/avatar-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/avatar-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/images/avatar-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "orientation": "portrait"
+}

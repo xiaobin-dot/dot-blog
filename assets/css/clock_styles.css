@@ -1,0 +1,221 @@
+/* * 程式夥伴：數字時鐘 (clock.md) 樣式表
+ * 檔案名稱：clock_styles.css 
+ */
+
+/* =================================== */
+/* 標題居中修正 (針對 Minimal Mistakes 主題) */
+/* =================================== */
+
+.page__header {
+    text-align: center; /* 居中 header 區域的文本 */
+}
+.page__header h1 {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+
+/* =================================== */
+/* 基礎與日夜模式樣式 */
+/* =================================== */
+
+body {
+    transition: background-image 2s ease-in-out, background-color 1s; /* 平滑過渡 */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh; /* 確保至少佔滿整個視口高度 */
+}
+
+/* 白天：預設/晴朗背景 */
+body:not(.night-mode) {
+    background-image: url('https://picsum.photos/seed/day/1920/1080'); 
+    background-color: #f0f0f0; /* 預設白天淺背景 */
+    color: #333333;
+}
+
+/* 夜間：星空背景與基礎色 */
+body.night-mode {
+    background-image: url('https://picsum.photos/seed/night/1920/1080'); 
+    background-color: #1a1a1a; /* 深黑背景 */
+    color: #cccccc;           /* 柔和的灰色文字 */
+}
+
+/* 確保夜間模式下重要文字和邊框顏色保持高亮 */
+body.night-mode #main-container,
+body.night-mode #pomodoro-timer,
+body.night-mode #weather-info, 
+body.night-mode #digital-clock {
+    color: #00ff66; /* 夜間文字顏色 */
+    border-color: #00ff66;
+}
+
+/* =================================== */
+/* 佈局與元件基礎樣式 */
+/* =================================== */
+
+/* 主要容器樣式，使用 Flexbox 讓元件並排 */
+#main-container {
+    display: flex;
+    flex-direction: column; /* 預設：元件上下堆疊 */
+    align-items: center;    /* 水平居中 */
+    gap: 30px;              /* 元件之間的間距 */
+    padding: 20px;
+}
+
+/* 在較寬的螢幕上，讓所有模組並排 */
+@media (min-width: 1024px) {
+    #main-container {
+        flex-direction: row; /* 寬螢幕：元件並排 */
+        justify-content: center; /* 間隔置中 */
+    }
+}
+
+/* 時鐘樣式 */
+#digital-clock {
+    font-size: 3.5em; /* 放大時鐘字體 */
+    font-weight: bold;
+    text-align: center;
+}
+
+/* 日期樣式 */
+#current-date {
+    font-size: 1.5em;
+    margin-top: 10px;
+    font-weight: normal;
+}
+
+/* 番茄鐘容器樣式 */
+#pomodoro-timer {
+    border: 2px solid #333;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 280px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.5s; /* 添加過渡效果，配合主題切換 */
+}
+
+#timer-display {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+#control-buttons button {
+    padding: 10px 15px;
+    margin: 5px;
+    font-size: 1em;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff; /* 藍色按鈕 */
+    color: white;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+#control-buttons button:hover {
+    background-color: #0056b3;
+}
+
+#status-message {
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 20px; 
+    color: #28a745; /* 綠色成功訊息 */
+}
+
+/* 天氣容器樣式 */
+#weather-info {
+    border: 2px solid #333;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 280px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.5s;
+}
+
+#weather-details {
+    display: flex; /* 讓圖示和文字並排 */
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+}
+
+#weather-icon img {
+    width: 50px; /* 調整天氣圖示大小 */
+    height: 50px;
+}
+
+
+/* =================================== */
+/* 主題樣式定義 (Theme Styles) */
+/* =================================== */
+
+/* 霓虹風格 (Neon Theme) 樣式 */
+body.neon-theme {
+    background-color: #0d010d; /* 深黑紫背景 */
+    color: #00ffff;           /* 青色霓虹文字 */
+    font-family: 'Arial Black', sans-serif;
+}
+
+body.neon-theme #digital-clock,
+body.neon-theme #timer-display {
+    color: #ff00ff; /* 洋紅色霓虹數字 */
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #00ffff; /* 霓虹發光效果 */
+}
+
+body.neon-theme #pomodoro-timer,
+body.neon-theme #weather-info {
+    border: 2px solid #00ffff;
+    background-color: rgba(13, 1, 13, 0.7); /* 半透明背景 */
+}
+
+body.neon-theme #control-buttons button {
+    background-color: #00ffff;
+    color: #0d010d;
+    border: none;
+    box-shadow: 0 0 5px #00ffff;
+}
+body.neon-theme #control-buttons button:hover {
+    box-shadow: 0 0 15px #ff00ff;
+}
+
+body.neon-theme #status-message {
+    color: #ffcc00; /* 亮黃色訊息 */
+}
+
+/* 復古 DOS 風格 (DOS Theme) 樣式 */
+body.dos-theme {
+    background-color: #000000; /* 純黑背景 */
+    color: #00ff00;           /* 綠色終端機文字 */
+    font-family: 'Courier New', Courier, monospace; /* 復古等寬字體 */
+}
+
+body.dos-theme #main-container > div {
+    /* 模擬終端機的粗邊框 */
+    border: 2px solid #00ff00;
+    padding: 15px;
+    box-shadow: 4px 4px 0 #00ff00; /* 模擬舊螢幕的陰影 */
+}
+
+body.dos-theme #digital-clock {
+    font-size: 3em;
+}
+
+body.dos-theme #current-date,
+body.dos-theme #weather-location,
+body.dos-theme #timer-mode {
+    font-size: 1.1em;
+    color: #00ee00;
+}
+
+body.dos-theme #control-buttons button {
+    background-color: #00ff00;
+    color: #000000;
+    border: 1px solid #00ff00;
+    border-radius: 0;
+}

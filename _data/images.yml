@@ -1,0 +1,6 @@
+# 圖片資料：只保留本地檔案。新增圖片時把檔案放進 assets/images/，
+# 再在這裡加一條 id + sources（可加第二、第三個備援來源）。
+- id: header_bg
+  alt: "網站首頁背景"
+  sources:
+    - "/assets/images/unsplash-bg.jpg"

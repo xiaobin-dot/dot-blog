@@ -1,0 +1,28 @@
+# 環境變數與密鑰（.env.example 只放變數名稱，可以提交）
+.env
+.env.*
+!.env.example
+
+# Jekyll / Ruby
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+vendor/
+.bundle/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Cloudflare / Wrangler
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# 作業系統與編輯器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

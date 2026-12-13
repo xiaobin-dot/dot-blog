@@ -1,0 +1,15 @@
+{
+  "name": "blog",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jekyll blog with Cloudflare Pages Functions play-statistics API.",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node --check functions/api/stats.js && node --check functions/api/track.js && node --check functions/_lib/playStats.js && node --check service-worker.js && node --check assets/js/mediaFallback.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.43.4"
+  }
+}

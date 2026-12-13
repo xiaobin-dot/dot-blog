@@ -1,0 +1,35 @@
+{%- comment -%}
+video.html
+影片與 poster 的 fallback 由 assets/js/mediaFallback.js 以
+data-fallback-1/2 與 data-poster-fallback-1/2 處理（無 inline onerror）。
+{%- endcomment -%}
+
+{%- assign video = site.data.videos | where: "id", include.id | first -%}
+{%- if video == nil -%}
+  <p>Video '{{ include.id | escape }}' not found.</p>
+{%- else -%}
+  {%- assign css_class = include.class | default: "mm-video" -%}
+  {%- assign poster = nil -%}
+  {%- if include.poster_id -%}
+    {%- assign poster = site.data.images | where: "id", include.poster_id | first -%}
+  {%- endif -%}
+  <video
+    class="{{ css_class | escape }}"
+    controls
+    preload="metadata"
+    loading="lazy"
+    style="max-width:100%;height:auto;"
+    {%- if include.autoplay %} autoplay muted playsinline{% endif %}
+    {%- if include.loop %} loop{% endif %}
+    {%- if poster %}
+    poster="{{ poster.sources[0] | escape }}"
+    {%- if poster.sources[1] %} data-poster-fallback-1="{{ poster.sources[1] | escape }}"{% endif %}
+    {%- if poster.sources[2] %} data-poster-fallback-2="{{ poster.sources[2] | escape }}"{% endif %}
+    {%- endif %}
+    {%- if video.sources[1] %} data-fallback-1="{{ video.sources[1] | escape }}"{% endif %}
+    {%- if video.sources[2] %} data-fallback-2="{{ video.sources[2] | escape }}"{% endif %}
+  >
+    <source src="{{ video.sources[0] | escape }}" type="video/mp4">
+    您的瀏覽器不支援 HTML5 video。
+  </video>
+{%- endif -%}

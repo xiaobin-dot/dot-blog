@@ -1,0 +1,551 @@
+---
+---
+
+<!doctype html>
+{% include copyright.html %}
+<html lang="{{ site.locale | replace: "_", "-" | default: "en" }}" class="no-js">
+  <head>
+    {% include head.html %}
+
+    <link rel="manifest" href="{{ '/manifest.json' | relative_url }}"> 
+    <meta name="theme-color" content="#333333">
+    <link rel="apple-touch-icon" href="{{ '/assets/images/avatar-192.png' | relative_url }}">
+
+    <link rel="stylesheet" href="{{ '/assets/css/gamification.css' | relative_url }}">
+    {% if page.permalink == '/music/' %}
+    <link rel="stylesheet" href="{{ '/assets/css/theme.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/custom_player.css' | relative_url }}">
+    {% endif %}
+    <script src="{{ '/assets/js/mediaFallback.js' | relative_url }}" defer></script>
+    {% include head/custom.html %}
+  </head>
+
+  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}" dir="{% if site.rtl %}rtl{% else %}ltr{% endif %}">
+    {% include_cached skip-links.html %}
+    {% include_cached masthead.html %}
+
+    <div class="initial-content">
+      {{ content }}
+      {% include after-content.html %}
+    </div>
+
+    {% if site.search == true %}
+      <div class="search-content">
+        {% include_cached search/search_form.html %}
+      </div>
+    {% endif %}
+
+<!-- 页脚容器仍保留 Liquid，但 JS 会动态移除 -->
+<div id="footer" class="page__footer">
+  <footer>
+    {% include footer/custom.html %}
+    {% include_cached footer.html %}
+  </footer>
+</div>
+
+<!-- 动态移除页脚块 -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const footerContainer = document.getElementById('footer') || document.querySelector('.site-footer');
+    if (footerContainer) {
+      const placeholder = document.createElement('div');
+      placeholder.id = 'footer-placeholder';
+      placeholder.style.background = 'transparent';
+
+      // 根据屏幕高度计算占位高度
+      const screenHeight = window.innerHeight;
+      // 占位高度为屏幕高度的 10%，最小 50px，最大 120px
+      const height = Math.min(Math.max(screenHeight * 0.1, 50), 120);
+      placeholder.style.height = height + 'px';
+
+      if (footerContainer.parentNode) {
+        footerContainer.parentNode.insertBefore(placeholder, footerContainer);
+        footerContainer.remove();
+      }
+    }
+  });
+</script>
+    
+<div id="gamification-dashboard" class="gamification-dashboard">
+    <div class="header" id="game-header-toggle">
+        <span id="level-display"></span>  
+        <span class="daily-score-summary" id="daily-score-summary-header"></span> 
+        <span class="collapse-icon" id="game-collapse-icon">▼</span>
+    </div>
+    
+    <div id="game-content" class="content">
+        
+        <div id="daily-log-display" class="score-row daily-score-log-row">
+            </div>
+
+        <div class="score-row">
+            <span id="total-score-display"></span> </div>
+
+        <div class="progress-container">
+            <div id="level-progress-bar" class="progress-bar"></div>
+        </div>
+        <div class="progress-text-row">
+            <span class="level-label">升級進度</span>
+            <span id="level-progress-text"></span> </div>
+        
+        <div class="section-title">
+            🏆 我的徽章 
+            <span id="achievement-progress-text" style="font-size: 0.9em; font-weight: normal; color: #ff9800;"></span> </div>
+        <div id="achievement-list" class="achievement-list">
+        </div>
+    </div>
+</div>
+    
+<button id="install-btn" style="
+  display: none;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 16px;
+  background-color: #ff9800; /* 與您的簽到按鈕顏色一致 */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+">
+  安裝博客 App
+</button>
+    
+<div id="game-notification" class="game-notification">
+    </div>
+    {% include scripts.html %}
+
+    <script type="module">
+        import { 
+            initializeGamificationModule, 
+            addBlogScore, 
+            getCheckInStatus, 
+            addCheckInScore 
+        } from '{{ '/assets/js/gamificationModule.js' | relative_url }}';
+        
+        // 1. 初始化模組 (保持不變)
+        document.addEventListener('DOMContentLoaded', initializeGamificationModule);
+
+        console.log("程式夥伴: 遊戲化模組已在 Base Layout 中啟動。");
+        
+        //===========================================
+        // 程式夥伴: 遊戲化儀表板展開/收起與狀態保存邏輯 (START)
+        // ===========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const headerToggle = document.getElementById('game-header-toggle');
+            const content = document.getElementById('game-content');
+            const collapseIcon = document.getElementById('game-collapse-icon');
+            
+            const STATE_KEY = 'gamification_dashboard_state'; // 🎯 新增: LocalStorage 鍵值
+            
+            if (headerToggle && content && collapseIcon) {
+                
+                // --- 1. 載入狀態 (Persistence Check) ---
+                let savedState = null;
+                try { savedState = localStorage.getItem(STATE_KEY); } catch (e) {}
+                
+                // 如果 localStorage 記錄了 'collapsed' 狀態，則在載入時應用它
+                if (savedState === 'collapsed') {
+                    content.classList.add('collapsed'); 
+                    collapseIcon.classList.add('rotated'); 
+                } 
+                // 否則，它會維持預設的展開狀態 (無 class)
+
+                // --- 2. 點擊邏輯 (Toggle and Save) ---
+                headerToggle.addEventListener('click', () => {
+                    // 1. 切換內容區塊的 'collapsed' 類別
+                    content.classList.toggle('collapsed');
+                    
+                    // 2. 根據內容區塊的新狀態，切換圖示的 'rotated' 類別
+                    const isCollapsed = content.classList.contains('collapsed');
+
+                    if (isCollapsed) {
+                        collapseIcon.classList.add('rotated');
+                        // 3. 儲存新狀態到 LocalStorage
+                        try { localStorage.setItem(STATE_KEY, 'collapsed'); } catch (e) {}
+                    } else {
+                        collapseIcon.classList.remove('rotated');
+                        // 3. 儲存新狀態到 LocalStorage
+                        try { localStorage.setItem(STATE_KEY, 'expanded'); } catch (e) {}
+                    }
+                });
+            }
+        });
+      
+        function setupCheckInModal() {
+            // 延遲執行確保數據模型已從 LocalStorage 載入
+            setTimeout(() => {
+                
+                const modal = document.getElementById('checkin-modal');
+                const closeBtn = document.querySelector('#checkin-modal .close-btn');
+                const checkinBtn = document.getElementById('checkin-button');
+                const messageEl = document.getElementById('checkin-message');
+                const daysDisplayEl = document.getElementById('consecutive-days-display');
+                if (!modal || !checkinBtn || !messageEl || !daysDisplayEl) return;
+
+                const status = getCheckInStatus();
+                daysDisplayEl.textContent = status.consecutiveDays;
+
+                if (status.canCheckIn) {
+                    messageEl.textContent = '';
+                    messageEl.appendChild(document.createTextNode(
+                      `今天是你連續關注我的博客網站的第 `));
+                    const daysStrong = document.createElement('strong');
+                    daysStrong.textContent = String(status.consecutiveDays);
+                    messageEl.appendChild(daysStrong);
+                    messageEl.appendChild(document.createTextNode(' 天，'));
+                    messageEl.appendChild(document.createElement('br'));
+                    messageEl.appendChild(document.createTextNode('點擊按鈕領取今日獎勵 '));
+                    const scoreStrong = document.createElement('strong');
+                    scoreStrong.textContent = String(status.score);
+                    messageEl.appendChild(scoreStrong);
+                    messageEl.appendChild(document.createTextNode(' 積分！'));
+                    checkinBtn.textContent = `點擊簽到 (${status.score} 積分)`;
+                    modal.style.display = 'block';
+                } else {
+                    modal.style.display = 'none';
+                }
+
+                checkinBtn.addEventListener('click', () => {
+                    if (addCheckInScore()) modal.style.display = 'none';
+                });
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', () => {
+                        modal.style.display = 'none';
+                    });
+                }
+                window.addEventListener('click', (event) => {
+                    if (event.target === modal) modal.style.display = 'none';
+                });
+            }, 500); // 延遲 500ms 確保數據模型已載入
+        }
+
+        // 確保 DOM 載入後才設置 Modal
+        document.addEventListener('DOMContentLoaded', setupCheckInModal);
+        // ===========================================
+        // 程式夥伴: 閱讀計分邏輯 (確保在模組環境中啟動)
+        // 條件檢查必須使用 Liquid 判斷是否為文章頁面
+        // ===========================================
+        
+{% if (page.layout == "post" or page.layout == "single") and page.path contains '_posts/' %}
+        
+            // ⭐️ 修正: 所有變數都必須在頂層定義，才能被後續的函數存取 (Scope)
+            const progressBar = document.getElementById('read-progress-bar');
+            const progressText = document.getElementById('read-progress-text');
+            const progressContainer = document.getElementById('read-progress-bar-container');
+      
+            // Liquid 變數 (在編譯時確定)
+            const currentArticleId = {{ page.url | jsonify | replace: '<', '\u003c' }};
+            const READ_LOG_KEY = 'read_log';
+            let readLog = {};
+            
+            try {
+                const savedLog = localStorage.getItem(READ_LOG_KEY);
+                if (savedLog) {
+                    const parsedLog = JSON.parse(savedLog);
+                    if (parsedLog && typeof parsedLog === 'object' && !Array.isArray(parsedLog)) {
+                        readLog = parsedLog;
+                    }
+                }
+            } catch (e) {
+                console.error("載入閱讀紀錄失敗:", e);
+            }
+            
+            // 狀態變數
+            let isFirstReadSession = !readLog[currentArticleId];
+            let readTimerInterval = null;
+            let secondsAccumulator = 0; 
+            const SECONDS_PER_SCORE = 60; // 每 60 秒計分
+            
+            // ===========================================
+            // 函數定義
+            // ===========================================
+            
+            // ⭐️ 更新進度條的函數
+            function updateProgressBar() {
+                if (!progressBar) return;
+
+                const progressPercent = (secondsAccumulator / SECONDS_PER_SCORE) * 100;
+                progressBar.style.width = `${progressPercent}%`;
+                
+                const remainingSeconds = SECONDS_PER_SCORE - secondsAccumulator;
+                if (progressText) {
+                    progressText.textContent = `距離下次積分：${remainingSeconds} 秒`;
+                }
+            }
+            
+            function trackReadingTime() {
+                secondsAccumulator++;
+                
+                // ⭐️ 關鍵：每秒更新進度條
+                updateProgressBar();
+
+                if (secondsAccumulator >= SECONDS_PER_SCORE) {
+                    
+                    const success = addBlogScore(isFirstReadSession); 
+                    secondsAccumulator = 0; // 重置計數器
+                    
+                    if (success) {
+                        console.log(`閱讀計分成功。首次閱讀狀態 (是否已計入文章數): ${isFirstReadSession ? '是' : '否'}`);
+                        // ⭐️ 重置進度條
+                        updateProgressBar(); 
+                        
+                        if (isFirstReadSession) {
+                            readLog[currentArticleId] = true;
+                            try { localStorage.setItem(READ_LOG_KEY, JSON.stringify(readLog)); } catch (e) {}
+                            isFirstReadSession = false; 
+                        }
+                    } else {
+                        console.log("閱讀積分已達到每日上限，停止計時。");
+                        stopTracking();
+                        
+                        // ⭐️ 達到上限時更新 UI 狀態
+                        if (progressBar) progressBar.style.width = '100%';
+                        if (progressText) progressText.textContent = '今日閱讀積分已達上限！';
+                        if (progressContainer) progressContainer.classList.add('limit-reached');
+                    }
+                }
+            }
+            
+            function startTracking() {
+                if (readTimerInterval === null) {
+                    // ⭐️ 確保啟動時先呼叫一次，以顯示初始狀態
+                    updateProgressBar(); 
+                    readTimerInterval = setInterval(trackReadingTime, 1000);
+                    console.log("程式夥伴: 文章閱讀計時器已啟動。");
+                }
+            }
+
+            function stopTracking() {
+                if (readTimerInterval !== null) {
+                    clearInterval(readTimerInterval);
+                    readTimerInterval = null;
+                    secondsAccumulator = 0;
+                    // ⭐️ 暫停時重置進度條，避免切換標籤頁回來時寬度突變
+                    updateProgressBar(); 
+                    console.log("程式夥伴: 文章閱讀計時器已停止，累積秒數已清零。");
+                }
+            }
+            
+            // ===========================================
+            // 啟動邏輯
+            // ===========================================
+            
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    startTracking();
+                } else {
+                    stopTracking();
+                }
+            });
+
+            if (document.visibilityState === 'visible') startTracking();
+            window.addEventListener('beforeunload', stopTracking);
+            
+        {% endif %}
+
+        
+    </script>
+
+    <script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('{{ '/service-worker.js' | relative_url }}')
+                .then(reg => console.log('SW 註冊成功:', reg.scope))
+                .catch(err => console.log('SW 註冊失敗:', err));
+        });
+    }
+</script>
+
+    <script>
+    // PWA 安裝提示邏輯
+    let deferredPrompt;
+    const installBtn = document.getElementById('install-btn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        // 阻止 Chrome/Edge/Firefox 自動彈出提示
+        e.preventDefault(); 
+        
+        // 儲存事件，以便稍後手動觸發安裝
+        deferredPrompt = e;
+        
+        // 顯示我們自定義的安裝按鈕
+        if(installBtn) {
+            installBtn.style.display = 'block'; 
+        }
+        console.log("PWA: 發現可安裝狀態，顯示安裝按鈕。");
+    });
+
+    if(installBtn) {
+        installBtn.addEventListener('click', () => {
+            installBtn.style.display = 'none'; // 隱藏按鈕
+            
+            if (deferredPrompt) {
+                deferredPrompt.prompt(); // 彈出瀏覽器原生的安裝提示
+
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('用戶接受安裝 PWA');
+                    } else {
+                        console.log('用戶拒絕安裝 PWA');
+                    }
+                    deferredPrompt = null;
+                });
+            }
+        });
+    }
+</script>
+
+    
+{% if (page.layout == "post" or page.layout == "single") and page.path contains '_posts/' %}
+    
+    <div id="read-progress-bar-container">
+        <div id="read-progress-bar"></div>
+        <div id="read-progress-text"></div>
+    </div>
+
+    <style>
+        /* CSS: 進度條樣式 */
+        #read-progress-bar-container {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 8px; /* 容器高度 */
+            background-color: #333; /* 背景色 */
+            z-index: 1000; /* 確保它在最上層 */
+            box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        #read-progress-bar {
+            height: 100%;
+            width: 0%; /* 初始寬度為 0 */
+            background-color: #4CAF50; /* 進度條顏色 (綠色) */
+            transition: width 1s linear; /* 平滑過渡動畫 */
+        }
+        
+        #read-progress-text {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 10px;
+            font-weight: bold;
+            text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* 當達到每日上限時的樣式 */
+        .limit-reached #read-progress-bar {
+            background-color: #e57373 !important; /* 變為紅色 */
+        }
+    </style>
+    {% endif %}
+
+    <div id="checkin-modal" class="checkin-modal">
+        <div class="checkin-content">
+            <span class="close-btn">&times;</span>
+            <h3 id="checkin-title">📅 每日簽到獎勵</h3>
+            <p id="checkin-message"></p>
+            <button id="checkin-button" class="checkin-btn">點擊簽到</button>
+            <p class="consecutive-info">🔥 連續簽到天數: <span id="consecutive-days-display">0</span> 天</p>
+        </div>
+    </div>
+
+    <style>
+    /* CSS for the Check-in Modal */
+    .checkin-modal {
+        display: none; /* 預設隱藏 */
+        position: fixed;
+        z-index: 2000; /* 確保在最上層 */
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.6); /* 半透明背景 */
+    }
+
+    .checkin-content {
+        background-color: #fefefe;
+        margin: 15% auto; /* 置中 */
+        padding: 25px;
+        border: 1px solid #888;
+        width: 80%; /* 寬度 */
+        max-width: 400px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        text-align: center;
+        line-height: 1.5; /* 確保訊息更易讀 */
+    }
+
+    .close-btn {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .close-btn:hover,
+    .close-btn:focus {
+        color: #000;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .checkin-btn {
+        background-color: #ff9800; /* 橙色 */
+        color: white;
+        padding: 10px 20px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: background-color 0.3s;
+    }
+
+    .checkin-btn:hover {
+        background-color: #e68900;
+    }
+
+    .checkin-btn:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+    }
+
+    .consecutive-info {
+        font-size: 14px;
+        color: #666;
+    }
+          /* 🎯 新增/修正：遊戲化儀表板的折疊圖標樣式 */
+    .gamification-dashboard .header {
+        cursor: pointer; /* 讓使用者知道可以點擊 */
+        user-select: none;
+    }
+
+    .gamification-dashboard .collapse-icon {
+        display: inline-block;
+        transition: transform 0.2s ease-in-out; /* 平滑過渡 */
+        transform: rotate(0deg); /* 預設 ▼ (向下展開) */
+    }
+
+    /* 當內容收起時，圖標旋轉 180 度 (變成 ▲，指向上方) */
+    .gamification-dashboard .collapse-icon.rotated {
+        transform: rotate(180deg); 
+    }
+    
+    /* 內容區塊的收起樣式，確保隱藏 */
+    #game-content.collapsed {
+        display: none !important; /* 確保收起時內容消失 */
+    }
+
+    </style>
+
+  </body>
+</html>

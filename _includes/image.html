@@ -1,0 +1,25 @@
+{%- comment -%}
+image.html
+本地/CDN 圖片 • lazy loading • async decoding • SEO alt/title • class 支援
+fallback 由 assets/js/mediaFallback.js 以 data-fallback-1/2 處理（無 inline onerror）。
+{%- endcomment -%}
+
+{%- assign img = site.data.images | where: "id", include.id | first -%}
+{%- if img == nil -%}
+  <!-- 圖片 ID 找不到：顯示提示 -->
+  <img src="" alt="Image ID '{{ include.id | escape }}' not found">
+{%- else -%}
+  {%- assign alt_text = include.alt | default: img.alt | default: img.id -%}
+  {%- assign css_class = include.class | default: "mm-image" -%}
+  <img
+    src="{{ img.sources[0] | escape }}"
+    alt="{{ alt_text | escape }}"
+    title="{{ alt_text | escape }}"
+    class="{{ css_class | escape }}"
+    loading="lazy"
+    decoding="async"
+    fetchpriority="low"
+    {%- if img.sources[1] %} data-fallback-1="{{ img.sources[1] | escape }}"{% endif %}
+    {%- if img.sources[2] %} data-fallback-2="{{ img.sources[2] | escape }}"{% endif %}
+  />
+{%- endif -%}

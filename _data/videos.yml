@@ -1,0 +1,6 @@
+# 影片資料：目前沒有本地影片檔，故為空清單。
+# 新增影片時把檔案放進 assets/videos/，再改成例如：
+# - id: intro_demo
+#   sources:
+#     - "/assets/videos/intro.mp4"
+[]

@@ -1,0 +1,282 @@
+/* ------------------------------------------- */
+/* 檔案: assets/css/theme.css (最終主題變數修正版) */
+/* ------------------------------------------- */
+
+/* 1. 預設主題定義：淺色 (如果 body 沒有類名，將應用此樣式) */
+:root {
+    --bg-color: #ffffff;      /* 頁面背景 */
+    --text-color: #333333;    /* 主要文字顏色 */
+    --card-bg: #f9f9f9;       /* 播放器/卡片背景 */
+    --border-color: #dddddd;  /* 主要邊框 */
+    --secondary-text: #6c757d;/* 次要文字 (例如狀態欄) */
+    --hover-bg: #f1f1f1;      /* 列表懸停背景 */
+    --playing-bg: #e0f7fa;    /* 正在播放背景 */
+    --playing-text: #007bff;  /* 正在播放文字 */
+    /* ⭐️ 新增：歌詞高光文字顏色 (預設為正在播放的顏色) ⭐️ */
+    --lyric-highlight-text: #007bff; 
+
+    
+    /* ✅ 強調色變數：用於定時器按鈕等 */
+    --accent-color: #007bff;
+    --accent-hover: #0056b3;
+}
+
+/* 2. 深色主題 (Dark Theme) 覆蓋變數 */
+body.dark-theme {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --card-bg: #1e1e1e;
+    --border-color: #333333;
+    --secondary-text: #b0b0b0;
+    --hover-bg: #2a2a2a;
+    --playing-bg: #004d40; 
+    --playing-text: #80cbc4;
+    /* ⭐️ 新增：深色主題下，高光歌詞應為亮色 ⭐️ */
+    --lyric-highlight-text: #80cbc4; 
+
+    
+    /* ✅ 強調色變數 */
+    --accent-color: #17a2b8; /* 青色，與深色背景對比 */
+    --accent-hover: #138496;
+}
+
+/* 3. 夜間/灰色主題 (Grey Theme) 覆蓋變數 */
+body.grey-theme {
+    --bg-color: #36393f; 
+    --text-color: #f0f0f0;
+    --card-bg: #2f3136;
+    --border-color: #4f545c;
+    --secondary-text: #b0b0b0;
+    --hover-bg: #40444b;
+    --playing-bg: #4e342e; 
+    --playing-text: #ffccbc;
+    /* ⭐️ 新增：灰色主題下，高光歌詞應為亮色 ⭐️ */
+    --lyric-highlight-text: #ffccbc; 
+
+    
+    /* ✅ 強調色變數 */
+    --accent-color: #8c8c8c; /* 中灰色 */
+    --accent-hover: #7b7b7b;
+}
+
+/* 4. 將變數應用到頁面主要元素 (使用 :root 或 body 都可以) */
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.5s, color 0.5s; /* 平滑過渡 */
+}
+
+/* 應用到播放器和相關元素 */
+#custom-audio-player {
+    background-color: var(--card-bg);
+    border-color: var(--border-color); 
+}
+
+#custom-audio-player h3, #player-controls {
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+
+#playlist li {
+    border-bottom-color: var(--border-color);
+}
+
+#playlist li:hover {
+    background-color: var(--hover-bg);
+}
+
+#playlist li.playing {
+    background-color: var(--playing-bg);
+    color: var(--playing-text);
+    border-left-color: var(--playing-text);
+}
+
+#stats-bar {
+    color: var(--secondary-text);
+}
+
+
+/* *** 主題切換按鈕樣式 (無需變動) *** */
+#theme-switcher {
+    position: relative;
+}
+
+#theme-toggle-btn {
+    padding: 5px 10px;
+    background-color: var(--card-bg); 
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.2s;
+}
+
+#theme-toggle-btn:hover {
+    background-color: var(--hover-bg);
+}
+
+#theme-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 20;
+    min-width: 180px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-top: 5px;
+}
+
+.theme-option {
+    display: block;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 0.9em;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.theme-option:last-child {
+    border-bottom: none;
+}
+
+.theme-option:hover {
+    background-color: var(--hover-bg);
+}
+
+/* *** 隱藏菜單的規則 *** */
+#theme-menu.hidden-menu {
+    display: none;
+}
+
+/* --- 藍色主題 (Blue Theme) --- */
+.blue-theme {
+    --bg-color: #E8F4FF;          
+    --text-color: #1A3E66;       
+    --card-bg: #FFFFFF;          
+    --border-color: #A3C9F2;     
+    --secondary-text: #4C7099;   
+    --playing-text: #007bff;     
+    /* ⭐️ 新增：藍色主題下，高光歌詞樣式 ⭐️ */
+    --lyric-highlight-text: #007bff; 
+
+
+    --hover-bg: #CFE3F7;         
+    --playing-bg: #E3F2FF;      
+    
+    /* ✅ 強調色變數 */
+    --accent-color: #2E8B57; /* 穩重的深綠色，與淺藍色背景形成良好對比 */
+    --accent-hover: #236943;
+}
+
+/* --- 綠色主題 (Green Theme) --- */
+.green-theme {
+    --bg-color: #F0FFF0;          
+    --text-color: #2E5C2E;       
+    --card-bg: #FFFFFF;          
+    --border-color: #A0D3A0;     
+    --secondary-text: #5BA85B;   
+    --playing-text: #28a745;     
+    /* ⭐️ 新增：綠色主題下，高光歌詞樣式 ⭐️ */
+    --lyric-highlight-text: #28a745; 
+    
+    --hover-bg: #D9F7D9;         
+    --playing-bg: #E6F5E6;       
+    
+    /* ✅ 強調色變數 */
+    --accent-color: #FFC107; /* 鮮明的黃色，與綠色背景形成對比 */
+    --accent-hover: #d39e00;
+}
+
+/* --- 紫色主題 (Purple Theme) --- */
+/* 柔和、浪漫的紫色調 */
+.purple-theme {
+    /* 主要/背景顏色 */
+    --bg-color: #F8F0FF;          /* 非常淺的淡紫色背景 */
+    --text-color: #4A148C;       /* 深紫色文字 */
+    --card-bg: #FFFFFF;          /* 卡片背景為白色 */
+    --border-color: #B39DDB;     /* 柔和的紫色邊框 */
+    --secondary-text: #7E57C2;   /* 中等紫色次要文字 */
+    
+    /* 互動顏色 */
+    --hover-bg: #E1BEE7;         /* 淺紫色懸停背景 */
+    --playing-bg: #EDE7F6;       /* 非常淺的播放中背景 */
+    --playing-text: #673AB7;     /* 播放中的文字/強調色：標準紫色 */
+    /* ⭐️ 新增：紫色主題下，高光歌詞樣式 ⭐️ */
+    --lyric-highlight-text: #673AB7; 
+
+    /* 強調色 */
+    --accent-color: #D81B60;     /* 亮眼的粉色/玫紅色作為強調色 */
+    --accent-hover: #C2185B;
+}
+
+/* --- 粉色主題 (Pink Theme) --- */
+/* 柔和、可愛的粉色調 */
+.pink-theme {
+    /* 主要/背景顏色 */
+    --bg-color: #FFF0F5;          /* 淺粉色背景 (薰衣草紅) */
+    --text-color: #880E4F;       /* 深粉色/紫紅色文字 */
+    --card-bg: #FFFFFF;          
+    --border-color: #F48FB1;     /* 柔和的粉色邊框 */
+    --secondary-text: #C2185B;   
+    
+    /* 互動顏色 */
+    --hover-bg: #F8BBD0;         /* 淺粉色懸停背景 */
+    --playing-bg: #FFEBEE;       /* 非常淺的播放中背景 */
+    --playing-text: #E91E63;     /* 播放中的文字/強調色：鮮豔粉色 */
+    /* ⭐️ 新增：粉色主題下，高光歌詞樣式 ⭐️ */
+    --lyric-highlight-text: #E91E63; 
+
+    /* ✅ 強調色修正：使用柔和的紫紅色 */
+    --accent-color: #9C27B0;     
+    --accent-hover: #8E24AA;
+}
+
+
+/* --- 黃色主題 (Yellow Theme) [新名稱] --- */
+/* (這是您提供的柔和暖色調風格，與「黃色」描述更匹配) */
+.yellow-theme {
+    /* 主要/背景顏色 */
+    --bg-color: #FFF3E0;          /* 非常淺的米黃色/暖色調背景 */
+    --text-color: #D84315;       /* 深橘紅色文字 */
+    --card-bg: #FFFFFF;          
+    --border-color: #FFB74D;     /* 柔和的橘色邊框 */
+    --secondary-text: #FF7043;   
+    
+    /* 互動顏色 */
+    --hover-bg: #FFCCBC;         /* 淺橘色懸停背景 */
+    --playing-bg: #FFF8E1;       /* 非常淺的播放中背景 */
+    --playing-text: #F4511E;     /* 播放中的文字/強調色：暖紅色 */
+    /* ⭐️ 新增：黃色主題下，高光歌詞樣式 ⭐️ */
+    --lyric-highlight-text: #F4511E; 
+
+    /* 強調色 */
+    --accent-color: #795548;     /* 棕色作為強調色，穩重且與暖色調協調 */
+    --accent-hover: #5D4037;
+}
+
+
+/* --- 紅色主題 (Red Theme) [新增的鮮豔紅色] --- */
+.red-theme {
+    /* 主要/背景顏色 */
+    --bg-color: #FFEBEE;         /* 非常淺的粉紅色/基礎紅背景 */
+    --text-color: #B71C1C;       /* 深紅色文字 */
+    --card-bg: #FFFFFF;          
+    --border-color: #EF9A9A;     /* 柔和的紅色邊框 */
+    --secondary-text: #E57373;   /* 次要文字：中紅 */
+    
+    /* 互動顏色 */
+    --hover-bg: #FFCDD2;         /* 淺紅色懸停背景 */
+    --playing-bg: #EF5350;       /* 播放中背景：鮮紅 */
+    --playing-text: #FFFFFF;     /* 播放中的文字：白色 */
+    /* ⭐️ 新增：紅色主題下，高光歌詞樣式 ⭐️ */
+    --lyric-highlight-text: #B71C1C; 
+
+    /* 強調色 */
+    --accent-color: #D32F2F;     /* 深紅色作為強調色 */
+    --accent-hover: #C62828;
+}
+
