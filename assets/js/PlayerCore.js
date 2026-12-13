@@ -33,8 +33,11 @@ let statsSentForLoad = false;
 // 音樂計分累加器：每累計播放 60 秒呼叫一次 addMusicScore。
 // pause 只清 interval、保留累加（跨暫停/切歌連續計算總聆聽時長）。
 let scoreAccumulatorSeconds = 0;
-// 搜尋僅過濾顯示，不動播放狀態/索引（null = 顯示完整歌單）
-let displayPlaylist = null;
+// 播放佇列模型：進頁面按熱門排好後凍結（basePlaylist 快照）；
+ // 搜尋結果成為新佇列，五種模式都作用於當前佇列；播放中不重排。
+let basePlaylist = null;
+// 實際正在播的歌（與佇列索引分離：搜尋後它可能不在佇列內）
+let playingOriginalIndex = -1;
 
 function resetStatsForTrack(track) {
     statsTrackKey = track ? `${track.originalIndex}:${track.id}` : null;
@@ -456,6 +459,7 @@ export function playTrack(index) {
     if (index >= 0 && index < currentPlaylist.length) {
         setState({ currentTrackIndex: index, isStoppedAtEnd: false });
         const track = currentPlaylist[index];
+        playingOriginalIndex = track.originalIndex;
         shouldAutoplay = true;
         resetStatsForTrack(track);
 
@@ -509,7 +513,8 @@ export function playNextTrack() {
     // ⭐️ 修正：不再檢查 playMode。手動切歌總是使用順序循環邏輯 ⭐️
     
     // 如果不是最後一首歌，則播放下一首
-    if (currentTrackIndex < currentPlaylist.length - 1) {
+    if (currentTrackIndex < 0) { nextIndex = 0; }
+    else if (currentTrackIndex < currentPlaylist.length - 1) {
         nextIndex = currentTrackIndex + 1;
     } else { 
         // 已經到達列表末尾，循環到第一首
@@ -529,7 +534,8 @@ export function playPreviousTrack() {
     // ⭐️ 修正：不再檢查 playMode。手動切歌總是使用順序循環邏輯 ⭐️
     
     // 如果不是第一首歌，則播放上一首
-    if (currentTrackIndex > 0) {
+    if (currentTrackIndex < 0) { prevIndex = currentPlaylist.length - 1; }
+    else if (currentTrackIndex > 0) {
         prevIndex = currentTrackIndex - 1;
     } else { 
         // 已經到達列表開頭，循環到最後一首
@@ -591,7 +597,7 @@ function getTrackDisplayInfo(track) {
 
 function renderPlaylist() {
     const { currentPlaylist } = getState();
-    const listToRender = displayPlaylist || currentPlaylist;
+    const listToRender = currentPlaylist;
     DOM_ELEMENTS.playlistUl.innerHTML = ''; 
     const fragment = document.createDocumentFragment();
 
@@ -616,9 +622,7 @@ function renderPlaylist() {
         }
         
         const playTrackAction = () => {
-             const realIndex = getState().currentPlaylist.findIndex(t => t.originalIndex === track.originalIndex);
-             if (realIndex === -1) return;
-             playTrack(realIndex);
+             playTrack(index);
              // ⭐️ 核心修正：在 action 內部再次從狀態中獲取當前 playMode 的值 ⭐️
                 if (getState().playMode !== 3) { 
                  setState({ playMode: 3 }); 
@@ -692,14 +696,15 @@ function sortPlaylistByPlayCount() {
 
 function filterPlaylist() {
     const searchText = DOM_ELEMENTS.playlistSearchInput.value.toLowerCase().trim();
-    if (searchText.length > 0) {
-        displayPlaylist = MASTER_TRACK_LIST.filter(track =>
-            (track.title + ' ' + track.artist).toLowerCase().includes(searchText));
-        if (displayPlaylist.length === 0 && DOM_ELEMENTS.audio.paused) {
-            DOM_ELEMENTS.playerTitle.textContent = `未找到與 "${searchText}" 相關的歌曲。`;
-        }
-    } else {
-        displayPlaylist = null;
+    const source = basePlaylist || MASTER_TRACK_LIST;
+    const queue = searchText.length > 0
+        ? source.filter(track => (track.title + ' ' + track.artist).toLowerCase().includes(searchText))
+        : [...source];
+    // 搜尋不打斷播放：正在播的歌在新佇列內就重映射索引，不在就標記 -1（播完按新佇列走）
+    const newIndex = queue.findIndex(t => t.originalIndex === playingOriginalIndex);
+    setState({ currentPlaylist: queue, currentTrackIndex: newIndex });
+    if (queue.length === 0 && DOM_ELEMENTS.audio.paused) {
+        DOM_ELEMENTS.playerTitle.textContent = `未找到與 "${searchText}" 相關的歌曲。`;
     }
     renderPlaylist();
 }
@@ -739,8 +744,8 @@ function handleTrackEnd() {
     const { playMode, currentTrackIndex, currentPlaylist } = getState();
 
     // 增量播放次數
-    incrementPlayCount(); 
-    sortPlaylistByPlayCount();
+    incrementPlayCount();
+    renderPlaylist(); // 只更新次數顯示，佇列順序凍結不重排
     saveSettings(); 
     
     if (playMode === 1) {
@@ -798,9 +803,9 @@ function handleTrackEnd() {
 function incrementPlayCount() {
     const { currentTrackIndex, currentPlaylist, trackPlayCounts } = getState();
 
-    if (currentTrackIndex >= 0 && currentTrackIndex < currentPlaylist.length) {
-        const track = currentPlaylist[currentTrackIndex];
-        const key = track.originalIndex; 
+    const track = MASTER_TRACK_LIST.find(t => t.originalIndex === playingOriginalIndex);
+    if (track) {
+        const key = track.originalIndex;
         
         const newCounts = { ...trackPlayCounts };
         newCounts[key] = (newCounts[key] || 0) + 1; 
@@ -1101,6 +1106,7 @@ async function initializePlayer(isManualToggle = false) {
         
         // 3. 最終設置音頻狀態（合格音源、單一 source，error 時輪換）
         shouldAutoplay = false;
+        playingOriginalIndex = track.originalIndex;
         resetStatsForTrack(track);
         lyricsRequestToken++;
         let savedTimeValue = 0;
