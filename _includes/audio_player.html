@@ -88,7 +88,7 @@
 </div>
 
 <script>
-    // Liquid 數據層：jsonify 後轉義 <>&，避免 </script> 等跳出 script 區塊
+    // Liquid 數據層：jsonify 後轉義 <>&，避免跳出 script 區塊
     // （Liquid 單引號字串中 \u003c 為字面反斜線-u，寫入 JSON 字串即合法 \u escape）
     window.PLAYER_GLOBAL_DATA = {
         trackDataArray: {{ site.data.music | jsonify | replace: '<', '\u003c' | replace: '>', '\u003e' | replace: '&', '\u0026' }}
