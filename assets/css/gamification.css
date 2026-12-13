@@ -39,7 +39,8 @@
     padding: 15px;
     transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
     overflow: hidden;
-    max-height: 500px; /* 初始展開高度 */
+    max-height: min(500px, 45vh); /* 初始展開高度 */
+    overflow-y: auto;
 }
 
 /* 內容收合狀態 */

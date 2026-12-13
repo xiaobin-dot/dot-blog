@@ -35,7 +35,7 @@
       </div>
     {% endif %}
 
-<!-- 頁腳容器仍保留 Liquid，但 JS 會動態移除 -->
+
 <div id="footer" class="page__footer">
   <footer>
     {% include footer/custom.html %}
@@ -43,28 +43,6 @@
   </footer>
 </div>
 
-<!-- 動態移除頁腳塊 -->
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    const footerContainer = document.getElementById('footer') || document.querySelector('.site-footer');
-    if (footerContainer) {
-      const placeholder = document.createElement('div');
-      placeholder.id = 'footer-placeholder';
-      placeholder.style.background = 'transparent';
-
-      // 根據屏幕高度計算佔位高度
-      const screenHeight = window.innerHeight;
-      // 佔位高度爲屏幕高度的 10%，最小 50px，最大 120px
-      const height = Math.min(Math.max(screenHeight * 0.1, 50), 120);
-      placeholder.style.height = height + 'px';
-
-      if (footerContainer.parentNode) {
-        footerContainer.parentNode.insertBefore(placeholder, footerContainer);
-        footerContainer.remove();
-      }
-    }
-  });
-</script>
     
 <div id="gamification-dashboard" class="gamification-dashboard">
     <div class="header" id="game-header-toggle">
@@ -148,7 +126,7 @@
                 try { savedState = localStorage.getItem(STATE_KEY); } catch (e) {}
                 
                 // 如果 localStorage 記錄了 'collapsed' 狀態，則在載入時應用它
-                if (savedState === 'collapsed') {
+                if (savedState === 'collapsed' || (!savedState && window.innerWidth <= 600)) {
                     content.classList.add('collapsed'); 
                     collapseIcon.classList.add('rotated'); 
                 } 

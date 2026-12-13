@@ -7,8 +7,6 @@ seo:
   noindex: true
 ---
 
-<h1>📂 一級分類</h1>
-
 {% assign all_posts = site.posts | sort: 'date' | reverse %}
 {% assign all_categories = "" | split: "" %}
 
