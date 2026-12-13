@@ -33,6 +33,8 @@ let statsSentForLoad = false;
 // 音樂計分累加器：每累計播放 60 秒呼叫一次 addMusicScore。
 // pause 只清 interval、保留累加（跨暫停/切歌連續計算總聆聽時長）。
 let scoreAccumulatorSeconds = 0;
+// 搜尋僅過濾顯示，不動播放狀態/索引（null = 顯示完整歌單）
+let displayPlaylist = null;
 
 function resetStatsForTrack(track) {
     statsTrackKey = track ? `${track.originalIndex}:${track.id}` : null;
@@ -292,6 +294,7 @@ function initializeTheme() {
 }
 
 function updateTotalListenTime() {
+    if (DOM_ELEMENTS.audio.paused || DOM_ELEMENTS.audio.ended) return;
     incrementListenTime(); // 來自 StateAndUtils
     DOM_ELEMENTS.totalListenTimeSpan.textContent = 
         `${totalListenMinutes} 分鐘 ${totalListenSeconds} 秒`;
@@ -554,16 +557,17 @@ export async function toggleDataMode() {
     let { dataMode } = getState();
     dataMode = (dataMode === 'local') ? 'global' : 'local';
     setState({ dataMode });
-    
     updateDataModeUI();
-    saveSettings(); 
-    
-    // 🌟 修正步驟：在重新載入播放器（初始化）之前，明確停止所有計時器
-    // 這樣可以確保在音頻狀態重置時，計時器不會意外繼續運行。
-    handlePause(); 
-    
-    DOM_ELEMENTS.playerTitle.textContent = `數據模式已切換為：${(dataMode === 'global' ? '全球統計' : '本地統計')}`;
-    await initializePlayer(true); 
+    saveSettings();
+    if (dataMode === 'global') {
+        const counts = await fetchGlobalPlayCounts();
+        setState({ globalTrackPlayCounts: counts });
+    }
+    // 只重繪計數，不重初始化播放器：播放、歌詞、位置都不受影響
+    renderPlaylist();
+    if (DOM_ELEMENTS.audio.paused) {
+        DOM_ELEMENTS.playerTitle.textContent = `數據模式已切換為：${(dataMode === 'global' ? '全球統計' : '本地統計')}`;
+    }
 }
 
 
@@ -587,10 +591,11 @@ function getTrackDisplayInfo(track) {
 
 function renderPlaylist() {
     const { currentPlaylist } = getState();
+    const listToRender = displayPlaylist || currentPlaylist;
     DOM_ELEMENTS.playlistUl.innerHTML = ''; 
     const fragment = document.createDocumentFragment();
 
-    currentPlaylist.forEach((track, index) => {
+    listToRender.forEach((track, index) => {
         const li = document.createElement('li');
         // 修正：
         li.setAttribute('data-original-index', track.originalIndex); // 🌟 關鍵修正：使用固定索引
@@ -611,7 +616,9 @@ function renderPlaylist() {
         }
         
         const playTrackAction = () => {
-             playTrack(index);
+             const realIndex = getState().currentPlaylist.findIndex(t => t.originalIndex === track.originalIndex);
+             if (realIndex === -1) return;
+             playTrack(realIndex);
              // ⭐️ 核心修正：在 action 內部再次從狀態中獲取當前 playMode 的值 ⭐️
                 if (getState().playMode !== 3) { 
                  setState({ playMode: 3 }); 
@@ -684,89 +691,17 @@ function sortPlaylistByPlayCount() {
 
 
 function filterPlaylist() {
-    const searchText = DOM_ELEMENTS.playlistSearchInput.value.toLowerCase().trim(); 
-    
+    const searchText = DOM_ELEMENTS.playlistSearchInput.value.toLowerCase().trim();
     if (searchText.length > 0) {
-        // --- 篩選邏輯 ---
-        let newPlaylist = MASTER_TRACK_LIST.filter(track => { 
-            const itemText = (track.title + ' ' + track.artist).toLowerCase(); 
-            return itemText.includes(searchText);
-        });
-        // 1. 儲存舊的播放歌曲的 originalIndex
-        let { currentTrackIndex, currentPlaylist } = getState();
-        const playingOriginalIndex = currentTrackIndex >= 0 && currentTrackIndex < currentPlaylist.length
-            ? currentPlaylist[currentTrackIndex].originalIndex 
-            : -1; 
-            
-        // 2. 更新狀態為新列表
-        setState({ currentPlaylist: newPlaylist });
-
-        handlePause(); // 清除計時器
-        DOM_ELEMENTS.audio.pause(); // 確保暫停
-        setState({ isStoppedAtEnd: false }); // 清除停止標記以防干擾
-
-        if (newPlaylist.length === 0) {
+        displayPlaylist = MASTER_TRACK_LIST.filter(track =>
+            (track.title + ' ' + track.artist).toLowerCase().includes(searchText));
+        if (displayPlaylist.length === 0 && DOM_ELEMENTS.audio.paused) {
             DOM_ELEMENTS.playerTitle.textContent = `未找到與 "${searchText}" 相關的歌曲。`;
-            setState({ currentTrackIndex: -1 });
-            
-        } else {
-            // 3. 檢查正在播放的歌曲是否在新列表內
-            let newIndex = -1;
-            if (playingOriginalIndex !== -1) {
-                newIndex = newPlaylist.findIndex(track => track.originalIndex === playingOriginalIndex);
-            }
-
-            if (newIndex !== -1) {
-                // A. 如果正在播放的歌曲還在列表中，高光它
-                setState({ currentTrackIndex: newIndex });
-                DOM_ELEMENTS.playerTitle.textContent = `篩選結果 (${newPlaylist.length} 首)。`;
-            } else {
-                // B. 如果不在列表中，將索引設為 0
-                setState({ currentTrackIndex: 0 }); 
-                DOM_ELEMENTS.playerTitle.textContent = `已根據篩選建立新歌單 (${newPlaylist.length} 首)。請點擊播放。`;
-            }
         }
-
-
-        // 🚨 修正：篩選完成後，必須重新渲染播放列表 UI
-        renderPlaylist(); // <--- 新增這行
-
     } else {
-
-        // --- 退出篩選邏輯 ---
-
-        let { currentTrackIndex, currentPlaylist } = getState();
-        // 🌟 修正：退出篩選時，我們應該找回上次播放的歌曲的 originalIndex，而不是當前篩選列表的索引。
-        const currentlyPlayingOriginalIndex = currentTrackIndex >= 0 && currentTrackIndex < currentPlaylist.length
-            ? currentPlaylist[currentTrackIndex].originalIndex 
-            : -1; 
-            
-        handlePause(); 
-        resetCurrentPlaylist(); 
-        DOM_ELEMENTS.playerTitle.textContent = "我的音樂播放器";
-
-        sortPlaylistByPlayCount(); // 排序並在內部調用 renderPlaylist()
-
-        // 手動修正索引 (重新獲取狀態，因為 sortPlaylistByPlayCount 可能會改變它)
-        ({ currentTrackIndex, currentPlaylist } = getState()); 
-
-        if (currentlyPlayingOriginalIndex !== -1) {
-            // 根據上次播放的 originalIndex 找到它在恢復後的總歌單中的新位置
-            const newIndex = currentPlaylist.findIndex(track => track.originalIndex === currentlyPlayingOriginalIndex);
-            
-            if (newIndex !== -1) {
-                setState({ currentTrackIndex: newIndex });
-            } else {
-                // 這不應該發生，但作為防護
-                setState({ currentTrackIndex: 0 }); 
-            }
-        } else if (currentTrackIndex === -1 || currentTrackIndex >= currentPlaylist.length) {
-            setState({ currentTrackIndex: 0 }); 
-        }
-
-        DOM_ELEMENTS.audio.pause(); 
-        // renderPlaylist() 會在 sortPlaylistByPlayCount() 內部被調用，並帶有 setTimeout(0) 修正。
+        displayPlaylist = null;
     }
+    renderPlaylist();
 }
 
 
@@ -819,7 +754,8 @@ function handleTrackEnd() {
         return; 
     } 
     
-    if (playMode === 3) { 
+    if (playMode === 3) {
+        handlePause();
         DOM_ELEMENTS.audio.pause();
         DOM_ELEMENTS.playerTitle.textContent = "自由模式下，歌曲播放完畢。";
         // ✅ 修正：保留 currentTrackIndex，僅設置停止標記
@@ -843,6 +779,7 @@ function handleTrackEnd() {
         nextIndex = currentTrackIndex + 1;
     } else {
         // 模式 0 (順序停止) 的終止邏輯
+        handlePause();
         DOM_ELEMENTS.audio.pause();
         DOM_ELEMENTS.playerTitle.textContent = "播放列表已結束";
         // 🎯 最終決定：僅設置停止標記，讓 currentTrackIndex 保留最後一首歌的索引
@@ -1123,7 +1060,8 @@ async function initializePlayer(isManualToggle = false) {
          setState({ globalTrackPlayCounts: counts });
     }
     
-    updateDataModeUI(); 
+    updateDataModeUI();
+    updateModeUI();
 
     if (DOM_ELEMENTS.playlistSearchInput.value.trim().length > 0) {
         filterPlaylist(); 
