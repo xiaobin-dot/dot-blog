@@ -61,7 +61,7 @@ function resetStatsForTrack(track) {
     statsSentForLoad = false;
 }
 
-// --- 數據模式相關函數 (API) ---
+// --- 資料模式相關函數 (API) ---
 
 function trackPlayToDatabase(song_id) {
     if (song_id === undefined || song_id === null || song_id === '') {
@@ -388,7 +388,7 @@ export function setSleepTimer(minutes) {
     DOM_ELEMENTS.timerToggleButton.textContent = `定時 (${minutes} 分鐘)`;
     // 設定定時只設定時，不自動開播（睡前設定時被歌聲嚇到是壞體驗）；
     // 提示用通知框顯示，不覆寫「正在播放」標題
-    showToast(`定時器已設置：${minutes} 分鐘後自動關閉`);
+    showToast(`定時器已設定：${minutes} 分鐘後自動關閉`);
 }
 
 export function clearSleepTimer() {
@@ -594,7 +594,7 @@ export async function toggleDataMode() {
     // 只重繪計數，不重初始化播放器：播放、歌詞、位置都不受影響
     renderPlaylist();
     if (DOM_ELEMENTS.audio.paused) {
-        DOM_ELEMENTS.playerTitle.textContent = `數據模式已切換為：${(dataMode === 'global' ? '全球統計' : '本地統計')}`;
+        DOM_ELEMENTS.playerTitle.textContent = `資料模式已切換為：${(dataMode === 'global' ? '全球統計' : '本地統計')}`;
     }
 }
 
@@ -729,7 +729,7 @@ function filterPlaylist() {
     if (queue.length === 0) {
         // 無結果時在歌單區顯示說明，而不是整片空白讓人以為歌單消失
         const li = document.createElement('li');
-        li.textContent = `未找到與「${searchText}」相關的歌曲，清空搜尋框可恢復完整歌單。`;
+        li.textContent = `找不到與「${searchText}」相關的歌曲，清空搜尋框可恢復完整歌單。`;
         li.style.cursor = 'default';
         DOM_ELEMENTS.playlistUl.appendChild(li);
     }

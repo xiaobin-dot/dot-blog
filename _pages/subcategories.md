@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "二級分類"
+title: "子分類"
 permalink: /subcategories/
 robots: "noindex, nofollow" 
 seo:

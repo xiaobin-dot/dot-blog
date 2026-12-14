@@ -10,7 +10,7 @@ main:
     url: /clock/
   - title: "🏷️ 標籤列表"
     url: /tags/
-  - title: "📅 文章歸檔"
+  - title: "📅 文章存檔"
     url: /archives/       
   - title: "🙋 關於我"
     url: /about/

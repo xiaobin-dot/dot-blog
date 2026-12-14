@@ -349,3 +349,6 @@ button:focus, button:active,
 @media (max-width: 600px) {
     .lyrics-container { height: 140px; }
 }
+
+/* 定時選單文字不換行，避免「10 分鐘後關閉」最後一字掉到下一行 */
+#timer-menu button, .timer-option { white-space: nowrap; }

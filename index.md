@@ -14,7 +14,7 @@ robots: "noindex, nofollow"
 
 <div style="text-align:center; margin-bottom:20px;">
   <h2>👋 歡迎來到我的個人博客</h2>
-  <p style="font-size:1.1em; color:#f0f0f0;text-shadow:0 1px 3px rgba(0,0,0,.7);">這裏是我的寫作與思考空間，你可以在下方找到不同主題的內容。</p>
+  <p style="font-size:1.1em; color:#f0f0f0;text-shadow:0 1px 3px rgba(0,0,0,.7);">這裡是我的寫作與思考空間，你可以在下方找到不同主題的內容。</p>
 </div>
 
 <!-- ====== 全站統計資訊（精準版） ====== -->
@@ -62,7 +62,7 @@ robots: "noindex, nofollow"
   <a href="{{ '/contact/' | relative_url }}" style="flex:1 1 150px; max-width:200px; text-align:center; padding:15px; background:#444; color:#fff; text-decoration:none; border-radius:8px; transition:0.3s;">聯繫我</a>
   <a href="{{ '/tags/' | relative_url }}" style="flex:1 1 150px; max-width:200px; text-align:center; padding:15px; background:#444; color:#fff; text-decoration:none; border-radius:8px; transition:0.3s;">標籤</a>
   <a href="{{ '/categories/' | relative_url }}" style="flex:1 1 150px; max-width:200px; text-align:center; padding:15px; background:#444; color:#fff; text-decoration:none; border-radius:8px; transition:0.3s;">分類</a>
-  <a href="{{ '/subcategories/' | relative_url }}" style="flex:1 1 150px; max-width:200px; text-align:center; padding:15px; background:#444; color:#fff; text-decoration:none; border-radius:8px; transition:0.3s;">二級分類</a>
+  <a href="{{ '/subcategories/' | relative_url }}" style="flex:1 1 150px; max-width:200px; text-align:center; padding:15px; background:#444; color:#fff; text-decoration:none; border-radius:8px; transition:0.3s;">子分類</a>
   <a href="{{ '/archives/' | relative_url }}" style="flex:1 1 150px; max-width:200px; text-align:center; padding:15px; background:#444; color:#fff; text-decoration:none; border-radius:8px; transition:0.3s;">存檔</a>
 </div>
 
@@ -73,9 +73,9 @@ robots: "noindex, nofollow"
   });
 </script>
 
-<!-- 🔹 分類與二級分類展示（前端 JS + 高級動畫 + 可摺疊文章列表） -->
+<!-- 🔹 分類與子分類展示（前端 JS + 高級動畫 + 可摺疊文章列表） -->
 <div id="category-subcategory" style="margin:40px auto;">
-  <h3>📂 分類與二級分類（按文章數統計）</h3>
+  <h3>📂 分類與子分類（按文章數統計）</h3>
   <div id="cat-subcat-list"></div>
 </div>
 

@@ -61,7 +61,7 @@ noindex: true
 
         <footer class="page__meta">
           {% if page.last_modified_at %}
-            <p>{{ site.data.ui-text[site.locale].last_modified_label | default: "Updated:" }} <time datetime="{{ page.last_modified_at | date: "%Y-%m-%d" }}">{{ page.last_modified_at | date: "%B %d, %Y" }}</time></p>
+            <p>{{ site.data.ui-text[site.locale].last_modified_label | default: "更新時間：" }} <time datetime="{{ page.last_modified_at | date: "%Y-%m-%d" }}">{{ page.last_modified_at | date: "%B %d, %Y" }}</time></p>
           {% endif %}
         </footer>
 

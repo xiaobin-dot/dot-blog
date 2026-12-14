@@ -8,7 +8,6 @@ header:
   overlay_image: /assets/images/blog-header.jpg
 ---
 
-# 聯繫我
 
 如果你想聯繫我，可以填寫下面的表單，我會盡快回復你 😎
 

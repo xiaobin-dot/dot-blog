@@ -229,3 +229,10 @@ body.dos-theme #control-buttons button {
 body.night-mode #main-container > div {
     background: rgba(0,0,0,.65);
 }
+
+/* 番茄鐘停用按鈕：變灰半透明，看得出不能按 */
+#pomodoro-timer button:disabled {
+    opacity: 0.45;
+    filter: grayscale(70%);
+    cursor: not-allowed;
+}
