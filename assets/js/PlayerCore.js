@@ -75,8 +75,12 @@ function trackPlayToDatabase(song_id) {
         headers: { 'Content-Type': 'application/json' },
         signal: AbortSignal.timeout(8000)
     })
-    .then(response => {
-        if (!response.ok) console.error(`播放記錄發送失敗，狀態碼: ${response.status}`);
+    .then(async response => {
+        if (!response.ok) { console.error(`播放記錄發送失敗，狀態碼: ${response.status}`); return; }
+        // 上報成功後重新拉取全球次數並重繪，讓聽歌次數即刻更新（本地模式本來就即刻+1）
+        const counts = await fetchGlobalPlayCounts();
+        setState({ globalTrackPlayCounts: counts });
+        renderPlaylist();
     })
     .catch(error => {
         console.error('播放記錄發送失敗:', error);
