@@ -858,7 +858,12 @@ function tickPlaybackSecond() {
     const track = currentPlaylist[currentTrackIndex];
     if (statsTrackKey !== `${track.originalIndex}:${track.id}`) return;
     statsAccumulatedSeconds++;
-    if (statsAccumulatedSeconds >= 30) {
+    // 統計門檻取小：歌曲時長 50% 與 30 秒取較小者
+    // 短歌（如 28 秒）聽一半即算，長歌最多等 30 秒，避免一刀切
+    const duration = DOM_ELEMENTS.audio.duration;
+    const threshold = (Number.isFinite(duration) && duration > 0)
+        ? Math.min(30, duration / 2) : 30;
+    if (statsAccumulatedSeconds >= threshold) {
         statsSentForLoad = true;
         trackPlayToDatabase(track.id);
     }
