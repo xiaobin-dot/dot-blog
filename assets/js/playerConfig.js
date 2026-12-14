@@ -5,10 +5,10 @@
 // Audio fallback chain: gateway -> jsDelivr -> Statically -> GitHub raw,
 // all serving the same files from the xiaobin-dot/music repository.
 const ALLOWED_AUDIO_HOSTS = new Set([
-    'audio-gateway.vercel.app',
     'cdn.jsdelivr.net',
     'cdn.statically.io',
     'raw.githubusercontent.com',
+    'rawcdn.githack.com',
 ]);
 const ALLOWED_LYRICS_HOSTS = new Set(['lyrics-proxy.ksbfkzbm.workers.dev']);
 

@@ -8,10 +8,10 @@ const AUDIO_CACHE = 'blog-audio-v3';
 const CURRENT_CACHES = [STATIC_CACHE, AUDIO_CACHE];
 const MAX_AUDIO_ITEMS = 50;
 const AUDIO_HOSTS = new Set([
-  'audio-gateway.vercel.app',
   'cdn.jsdelivr.net',
   'cdn.statically.io',
   'raw.githubusercontent.com',
+    'rawcdn.githack.com',
 ]);
 
 // Only files that actually exist in the built site.
