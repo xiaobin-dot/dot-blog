@@ -129,6 +129,7 @@
     text-align: center;
     z-index: 1001;
     display: none; /* 初始隱藏 */
+    background-color: #333; /* 預設底色：避免 success/warning 等未定義類型變透明只剩白字 */
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
     transition: opacity 0.3s, transform 0.3s;
 }
@@ -139,6 +140,16 @@
 
 .game-notification.achievement {
     background-color: #dc3545; /* 紅色徽章 */
+}
+
+/* 簽到成功等 success 提示：綠色底（此前缺定義，提示框透明） */
+.game-notification.success {
+    background-color: #28a745;
+}
+
+/* 警告提示（如今日已簽到）：橙色底 */
+.game-notification.warning {
+    background-color: #fd7e14;
 }
 
 /* 手機版：積分條貼齊左右、標頭不擠壓換行、頁面底部留白避免遮擋 */
