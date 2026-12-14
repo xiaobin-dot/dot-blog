@@ -78,3 +78,36 @@ revoke all on function public.increment_play(text, text, text) from public;
 revoke all on function public.get_global_play_counts() from public;
 grant execute on function public.increment_play(text, text, text) to anon;
 grant execute on function public.get_global_play_counts() to anon;
+
+-- 聯絡表單：留言表 + 受限寫入函數
+-- anon 只能呼叫 submit_contact_message 寫入，無法讀取或修改任何留言
+create table if not exists public.contact_messages (
+  id bigint generated always as identity primary key,
+  name text not null,
+  email text not null,
+  subject text not null default '',
+  message text not null,
+  created_at timestamptz not null default now()
+);
+alter table public.contact_messages enable row level security;
+revoke all on public.contact_messages from anon, authenticated;
+
+create or replace function public.submit_contact_message(
+  p_name text, p_email text, p_subject text, p_message text
+) returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  -- 資料庫層驗證：即使接口被繞過，也只能寫入合法留言
+  if length(p_name) < 1 or length(p_name) > 100 then raise exception 'invalid name'; end if;
+  if p_email !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$' or length(p_email) > 200 then raise exception 'invalid email'; end if;
+  if length(coalesce(p_subject,'')) > 200 then raise exception 'invalid subject'; end if;
+  if length(p_message) < 1 or length(p_message) > 5000 then raise exception 'invalid message'; end if;
+  insert into public.contact_messages (name, email, subject, message)
+  values (p_name, p_email, coalesce(p_subject,''), p_message);
+end;
+$$;
+revoke all on function public.submit_contact_message(text,text,text,text) from public;
+grant execute on function public.submit_contact_message(text,text,text,text) to anon;
