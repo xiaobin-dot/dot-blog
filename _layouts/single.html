@@ -9,7 +9,10 @@ noindex: true
 <div id="main" role="main">
   {% include sidebar.html %}
     <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
-      {% include page__hero.html %}
+      {% comment %} 只有設定了 header 圖的頁面才顯示 hero，避免 404 等頁面出現空 src 破圖 {% endcomment %}
+      {% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
+        {% include page__hero.html %}
+      {% endif %}
 
       <div class="page__inner-wrap">
         {% unless page.header.overlay_color or page.header.overlay_image %}
