@@ -3,7 +3,7 @@
 // 注意：前端不保存任何後端金鑰；統計一律經同源 /api/* 端點。
 
 // Audio fallback chain: gateway -> jsDelivr -> Statically -> GitHub raw,
-// all serving the same files from the xxyzyh-code/music repository.
+// all serving the same files from the xiaobin-dot/music repository.
 const ALLOWED_AUDIO_HOSTS = new Set([
     'audio-gateway.vercel.app',
     'cdn.jsdelivr.net',

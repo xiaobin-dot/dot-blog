@@ -3,54 +3,54 @@
   artist: AI
   sources:
     - "https://audio-gateway.vercel.app/api/Alive%20in%20the%20summer%20time.m4a"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Alive%20in%20the%20summer%20time.m4a"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Alive%20in%20the%20summer%20time.m4a"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Alive%20in%20the%20summer%20time.m4a"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Alive%20in%20the%20summer%20time.m4a"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Alive%20in%20the%20summer%20time.m4a"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Alive%20in%20the%20summer%20time.m4a"
 
 - title: Breakbeat background
   id: "s1"
   artist: AI
   sources:
     - "https://audio-gateway.vercel.app/api/Breakbeat%20background.m4a"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Breakbeat%20background.m4a"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Breakbeat%20background.m4a"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Breakbeat%20background.m4a"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Breakbeat%20background.m4a"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Breakbeat%20background.m4a"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Breakbeat%20background.m4a"
 
 - title: The best moments in life
   id: "s2"
   artist: AI
   sources:
     - "https://audio-gateway.vercel.app/api/The%20best%20moments%20in%20life.m4a"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/The%20best%20moments%20in%20life.m4a"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/The%20best%20moments%20in%20life.m4a"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/The%20best%20moments%20in%20life.m4a"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/The%20best%20moments%20in%20life.m4a"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/The%20best%20moments%20in%20life.m4a"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/The%20best%20moments%20in%20life.m4a"
 
 - title: Time to travel
   id: "s3"
   artist: AI
   sources:
     - "https://audio-gateway.vercel.app/api/Time%20to%20travel.m4a"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Time%20to%20travel.m4a"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Time%20to%20travel.m4a"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Time%20to%20travel.m4a"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Time%20to%20travel.m4a"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Time%20to%20travel.m4a"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Time%20to%20travel.m4a"
 
 - title: Elegance
   id: "s4"
   artist: AI
   sources:
     - "https://audio-gateway.vercel.app/api/Elegance.m4a"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Elegance.m4a"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Elegance.m4a"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Elegance.m4a"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Elegance.m4a"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Elegance.m4a"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Elegance.m4a"
 
 - title: The More I Know You, Jesus
   id: "s5"
   artist: ReavoWorship
   sources:
     - "https://audio-gateway.vercel.app/api/The%20More%20I%20Know%20You.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/The%20More%20I%20Know%20You.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/The%20More%20I%20Know%20You.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/The%20More%20I%20Know%20You.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/The%20More%20I%20Know%20You.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/The%20More%20I%20Know%20You.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/The%20More%20I%20Know%20You.mp3"
   lrcPath:
     - "https://lyrics-proxy.ksbfkzbm.workers.dev/tmiky.lrc"
     - "/assets/lyrics/The%20More%20I%20Know%20You.lrc"
@@ -60,9 +60,9 @@
   artist: Be Still Studios
   sources:
     - "https://audio-gateway.vercel.app/api/Jesus%20Walks%20With%20Me.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Jesus%20Walks%20With%20Me.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Jesus%20Walks%20With%20Me.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Jesus%20Walks%20With%20Me.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Jesus%20Walks%20With%20Me.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Jesus%20Walks%20With%20Me.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Jesus%20Walks%20With%20Me.mp3"
   lrcPath:
     - "https://lyrics-proxy.ksbfkzbm.workers.dev/jwwm.lrc"
     - "/assets/lyrics/Jesus%20Walks%20With%20Me.lrc"
@@ -72,9 +72,9 @@
   artist: Be Still Studios
   sources:
     - "https://audio-gateway.vercel.app/api/Hallelujah%20Forevermore.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Hallelujah%20Forevermore.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Hallelujah%20Forevermore.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Hallelujah%20Forevermore.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Hallelujah%20Forevermore.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Hallelujah%20Forevermore.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Hallelujah%20Forevermore.mp3"
   lrcPath:
     - "https://lyrics-proxy.ksbfkzbm.workers.dev/hf.lrc"
     - "/assets/lyrics/Hallelujah%20Forevermore.lrc"
@@ -84,9 +84,9 @@
   artist: ReavoWorship
   sources:
     - "https://audio-gateway.vercel.app/api/In%20the%20Beginning.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/In%20the%20Beginning.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/In%20the%20Beginning.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/In%20the%20Beginning.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/In%20the%20Beginning.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/In%20the%20Beginning.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/In%20the%20Beginning.mp3"
   lrcPath:
     - "https://lyrics-proxy.ksbfkzbm.workers.dev/itb.lrc"
     - "/assets/lyrics/In%20the%20Beginning.lrc"
@@ -96,9 +96,9 @@
   artist: CryToLordJesus
   sources:
     - "https://audio-gateway.vercel.app/api/Thank%20You%20Jesus.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Thank%20You%20Jesus.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Thank%20You%20Jesus.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Thank%20You%20Jesus.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Thank%20You%20Jesus.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Thank%20You%20Jesus.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Thank%20You%20Jesus.mp3"
   lrcPath:
     - "https://lyrics-proxy.ksbfkzbm.workers.dev/tyj.lrc"
     - "/assets/lyrics/Thank%20You%20Jesus.lrc"
@@ -108,9 +108,9 @@
   artist: ReavoWorship
   sources:
     - "https://audio-gateway.vercel.app/api/Beside%20My%20Savior.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Beside%20My%20Savior.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Beside%20My%20Savior.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Beside%20My%20Savior.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Beside%20My%20Savior.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Beside%20My%20Savior.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Beside%20My%20Savior.mp3"
   lrcPath:
     - "https://lyrics-proxy.ksbfkzbm.workers.dev/bms.lrc"
     - "/assets/lyrics/Beside%20My%20Savior.lrc"
@@ -120,9 +120,9 @@
   artist: ReavoWorship
   sources:
     - "https://audio-gateway.vercel.app/api/All%20I%20Had%20Was%20You.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/All%20I%20Had%20Was%20You.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/All%20I%20Had%20Was%20You.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/All%20I%20Had%20Was%20You.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/All%20I%20Had%20Was%20You.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/All%20I%20Had%20Was%20You.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/All%20I%20Had%20Was%20You.mp3"
   lrcPath:
     - "https://lyrics-proxy.ksbfkzbm.workers.dev/aihwy.lrc"
     - "/assets/lyrics/All%20I%20Had%20Was%20You.lrc"
@@ -132,9 +132,9 @@
   artist: CryToLordJesus
   sources:
     - "https://audio-gateway.vercel.app/api/My%20Shepherd.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/My%20Shepherd.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/My%20Shepherd.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/My%20Shepherd.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/My%20Shepherd.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/My%20Shepherd.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/My%20Shepherd.mp3"
   lrcPath:
     - "https://lyrics-proxy.ksbfkzbm.workers.dev/ms.lrc"
     - "/assets/lyrics/My%20Shepherd.lrc"
@@ -144,9 +144,9 @@
   artist: ReavoWorship
   sources:
     - "https://audio-gateway.vercel.app/api/The%20First%20Sin%20And%20Endless%20Love.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/The%20First%20Sin%20And%20Endless%20Love.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/The%20First%20Sin%20And%20Endless%20Love.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/The%20First%20Sin%20And%20Endless%20Love.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/The%20First%20Sin%20And%20Endless%20Love.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/The%20First%20Sin%20And%20Endless%20Love.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/The%20First%20Sin%20And%20Endless%20Love.mp3"
   lrcPath: "https://lyrics-proxy.ksbfkzbm.workers.dev/tfsael.lrc"
 
 - title: Thank You Lord
@@ -154,9 +154,9 @@
   artist: CryToLordJesus
   sources:
     - "https://audio-gateway.vercel.app/api/Thank%20You%20Lord.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Thank%20You%20Lord.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Thank%20You%20Lord.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Thank%20You%20Lord.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Thank%20You%20Lord.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Thank%20You%20Lord.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Thank%20You%20Lord.mp3"
   lrcPath: "https://lyrics-proxy.ksbfkzbm.workers.dev/tyl.lrc"
 
 - title: Lord,Im Not Okay,But Im Still Here
@@ -164,9 +164,9 @@
   artist: ThroughMe
   sources:
     - "https://audio-gateway.vercel.app/api/linoh.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/linoh.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/linoh.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/linoh.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/linoh.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/linoh.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/linoh.mp3"
   lrcPath: "https://lyrics-proxy.ksbfkzbm.workers.dev/linoh.lrc"
 
 - title: Jesus I Need You
@@ -174,9 +174,9 @@
   artist: Be Still Studios
   sources:
     - "https://audio-gateway.vercel.app/api/jiny.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/jiny.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/jiny.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/jiny.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/jiny.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/jiny.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/jiny.mp3"
   lrcPath: "https://lyrics-proxy.ksbfkzbm.workers.dev/jiny.lrc"
 
 - title: O Come O Come Emmanuel
@@ -184,18 +184,18 @@
   artist: Malinda
   sources:
     - "https://audio-gateway.vercel.app/api/O%20Come%20O%20Come%20Emmanuel.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/O%20Come%20O%20Come%20Emmanuel.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/O%20Come%20O%20Come%20Emmanuel.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/O%20Come%20O%20Come%20Emmanuel.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/O%20Come%20O%20Come%20Emmanuel.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/O%20Come%20O%20Come%20Emmanuel.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/O%20Come%20O%20Come%20Emmanuel.mp3"
 
 - title: Holy Holy Holy
   id: "s18"
   artist: Be Still Studios
   sources:
     - "https://audio-gateway.vercel.app/api/Holy%20Holy%20Holy.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Holy%20Holy%20Holy.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Holy%20Holy%20Holy.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Holy%20Holy%20Holy.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Holy%20Holy%20Holy.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Holy%20Holy%20Holy.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Holy%20Holy%20Holy.mp3"
   lrcPath: "https://lyrics-proxy.ksbfkzbm.workers.dev/hhh.lrc"
 
 - title: Even When I Can’t See
@@ -203,9 +203,9 @@
   artist: ReavoWorship
   sources:
     - "https://audio-gateway.vercel.app/api/Even%20When%20I%20Can’t%20See.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Even%20When%20I%20Can%E2%80%99t%20See.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Even%20When%20I%20Can%E2%80%99t%20See.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Even%20When%20I%20Can%E2%80%99t%20See.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Even%20When%20I%20Can%E2%80%99t%20See.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Even%20When%20I%20Can%E2%80%99t%20See.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Even%20When%20I%20Can%E2%80%99t%20See.mp3"
   lrcPath: "https://lyrics-proxy.ksbfkzbm.workers.dev/ewics.lrc"
 
 - title: Together We Rise
@@ -213,9 +213,9 @@
   artist: HappyWorship
   sources:
     - "https://audio-gateway.vercel.app/api/Together%20We%20Rise.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Together%20We%20Rise.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Together%20We%20Rise.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Together%20We%20Rise.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Together%20We%20Rise.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Together%20We%20Rise.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Together%20We%20Rise.mp3"
   lrcPath: "https://lyrics-proxy.ksbfkzbm.workers.dev/twr.lrc"
 
 - title: What a Friend We Have in Jesus
@@ -223,9 +223,9 @@
   artist: GraceWorship
   sources:
     - "https://audio-gateway.vercel.app/api/What%20a%20Friend%20We%20Have%20in%20Jesus.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/What%20a%20Friend%20We%20Have%20in%20Jesus.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/What%20a%20Friend%20We%20Have%20in%20Jesus.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/What%20a%20Friend%20We%20Have%20in%20Jesus.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/What%20a%20Friend%20We%20Have%20in%20Jesus.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/What%20a%20Friend%20We%20Have%20in%20Jesus.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/What%20a%20Friend%20We%20Have%20in%20Jesus.mp3"
   lrcPath: "https://lyrics-proxy.ksbfkzbm.workers.dev/wafwhij.lrc"
 
 - title: I Will Walk With You
@@ -233,9 +233,9 @@
   artist: ReavoWorship
   sources:
     - "https://audio-gateway.vercel.app/api/I%20Will%20Walk%20With%20You.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/I%20Will%20Walk%20With%20You.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/I%20Will%20Walk%20With%20You.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/I%20Will%20Walk%20With%20You.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/I%20Will%20Walk%20With%20You.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/I%20Will%20Walk%20With%20You.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/I%20Will%20Walk%20With%20You.mp3"
   lrcPath: "https://lyrics-proxy.ksbfkzbm.workers.dev/iwwwy.lrc"
 
 - title: Sweeter Than Honey
@@ -243,7 +243,7 @@
   artist: ReavoWorship
   sources:
     - "https://audio-gateway.vercel.app/api/Sweeter%20Than%20Honey.mp3"
-    - "https://cdn.jsdelivr.net/gh/xxyzyh-code/music@main/Sweeter%20Than%20Honey.mp3"
-    - "https://cdn.statically.io/gh/xxyzyh-code/music/main/Sweeter%20Than%20Honey.mp3"
-    - "https://raw.githubusercontent.com/xxyzyh-code/music/main/Sweeter%20Than%20Honey.mp3"
+    - "https://cdn.jsdelivr.net/gh/xiaobin-dot/music@main/Sweeter%20Than%20Honey.mp3"
+    - "https://cdn.statically.io/gh/xiaobin-dot/music/main/Sweeter%20Than%20Honey.mp3"
+    - "https://raw.githubusercontent.com/xiaobin-dot/music/main/Sweeter%20Than%20Honey.mp3"
   lrcPath: "https://lyrics-proxy.ksbfkzbm.workers.dev/sth.lrc"
