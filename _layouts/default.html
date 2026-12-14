@@ -243,6 +243,16 @@
             let readTimerInterval = null;
             let secondsAccumulator = 0; 
             const SECONDS_PER_SCORE = 60; // 每 60 秒計分
+
+            // 防掛機刷分：記錄玩家最後一次操作（滑動/觸摸/按鍵/滑鼠）的時間，
+            // 每秒計時前先檢查，超過 IDLE_LIMIT_MS 沒操作就凍結進度條，
+            // 恢復操作後自動繼續。30 秒窗口是給「停下來認真看一段」的正常閱讀留的寬限。
+            const IDLE_LIMIT_MS = 30000;
+            let lastActivityAt = Date.now();
+            let isIdlePaused = false;
+            const markActivity = () => { lastActivityAt = Date.now(); };
+            ['scroll', 'touchmove', 'wheel', 'keydown', 'mousemove', 'click'].forEach((ev) =>
+                window.addEventListener(ev, markActivity, { passive: true }));
             
             // ===========================================
             // 函數定義
@@ -262,6 +272,16 @@
             }
             
             function trackReadingTime() {
+                // 防掛機檢查：頁面切到背景或太久沒操作，進度條凍結、不累積秒數
+                const idle = document.hidden || (Date.now() - lastActivityAt > IDLE_LIMIT_MS);
+                if (idle) {
+                    if (!isIdlePaused && progressText) {
+                        progressText.textContent = '已暫停計時，滑動頁面繼續累積積分';
+                    }
+                    isIdlePaused = true;
+                    return;
+                }
+                isIdlePaused = false;
                 secondsAccumulator++;
                 
                 // ⭐️ 關鍵：每秒更新進度條
