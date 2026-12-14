@@ -101,8 +101,10 @@ export function getSupabaseClient(env) {
 const recentPlays = new Map(); // ip|user|song -> timestamp
 const ipWindows = new Map(); // ip -> { start, count }
 const DEDUP_MS = 30_000;
-const IP_LIMIT = 60;
-const IP_WINDOW_MS = 60 * 60 * 1000;
+// IP 限流：同一 IP 每分鐘最多 10 次統計送出（正常聽歌最多約 4 次/分鐘）
+// pages.dev 無法用 Cloudflare 網域層限流規則，故在代碼層實作
+const IP_LIMIT = 10;
+const IP_WINDOW_MS = 60 * 1000;
 
 export function checkRateLimit(request, userId, songId) {
   const now = Date.now();
