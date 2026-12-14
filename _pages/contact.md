@@ -19,7 +19,7 @@ header:
   <p><label>留言內容 *<br><textarea name="message" required maxlength="5000" rows="6" style="width:100%;padding:8px;"></textarea></label></p>
   <!-- 蜜罐欄位：正常訪客看不到，機器人自動填寫會被擋下 -->
   <p style="display:none;"><label>網站<input name="website" tabindex="-1" autocomplete="off"></label></p>
-  <p><label><input type="checkbox" required> 我同意我的資料僅用於本次聯繫，並已閱讀隱私政策。</label></p>
+  <p><label><input type="checkbox" required> 我同意我的資料僅用於本次聯繫，並已閱讀<a href="/privacy/" target="_blank" rel="noopener">隱私政策</a>。</label></p>
   <p><button type="submit" class="btn btn--primary">提交</button></p>
   <p id="contact-result" role="status"></p>
 </form>
