@@ -4,8 +4,10 @@ robots: "noindex, nofollow"
 noindex: true
 ---
 
+{% comment %} 版面結構與主題原版一致：作者側欄 + article.page。
+     不要再包 .archive，兩者都會扣欄寬，桌面版會塌陷成直條。 {% endcomment %}
 <div id="main" role="main">
-  <div class="archive">
+  {% include sidebar.html %}
     <article class="page" itemscope itemtype="https://schema.org/CreativeWork">
       {% include page__hero.html %}
 
@@ -33,7 +35,7 @@ noindex: true
             核心邏輯：只有在 layout 爲 single 且不是 /about/、/contact/ 或 /clock/ 頁面時，才計算並顯示元數據
           {% endcomment %}
           {% if page.layout == "single" %}
-            {% unless page.url contains "/about/" or page.url contains "/contact/" or page.url contains "/clock/" %}
+            {% if page.date %}{% unless page.url contains "/about/" or page.url contains "/contact/" or page.url contains "/clock/" %}
 
               {% assign text_to_count = content | strip_html | strip_newlines | replace: "&nbsp;", " " %}
               {% comment %} 核心清理邏輯：移除所有非中英文字符以得到最準確的字數 {% endcomment %}
@@ -49,7 +51,7 @@ noindex: true
                 📅&nbsp;發佈日期：{{ page.date | date: "%Y-%m-%d" }} &nbsp;|&nbsp; 📝&nbsp;字數：{{ final_word_count }} 字 &nbsp;|&nbsp; ⏱️&nbsp;閱讀時間：約 {{ reading_time }} 分鐘
               </p>
 
-            {% endunless %}
+            {% endunless %}{% endif %}
           {% endif %}
           
           </section>
@@ -64,5 +66,4 @@ noindex: true
         
       </div>
       </article>
-  </div>
 </div>
