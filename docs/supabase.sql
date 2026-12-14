@@ -111,3 +111,44 @@ end;
 $$;
 revoke all on function public.submit_contact_message(text,text,text,text) from public;
 grant execute on function public.submit_contact_message(text,text,text,text) to anon;
+
+
+-- 資料庫層 IP 限流：同一 IP 雜湊每分鐘最多 10 次統計
+-- 代碼層限流存在各實例記憶體，請求分散即被繞過；資料庫是共用計數器
+create table if not exists public.rate_limit_hits (
+  ip_hash text not null,
+  hit_at timestamptz not null default now()
+);
+create index if not exists rate_limit_hits_idx on public.rate_limit_hits (ip_hash, hit_at);
+alter table public.rate_limit_hits enable row level security;
+revoke all on public.rate_limit_hits from anon, authenticated;
+
+create or replace function public.increment_play(
+  p_user_id text, p_song_id text, p_title text, p_ip_hash text default ''
+) returns void language plpgsql security definer set search_path = public as $$
+declare recent_count int;
+begin
+  if p_user_id !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
+    raise exception 'invalid user_id';
+  end if;
+  if p_song_id !~ '^s([0-9]|1[0-9]|2[0-3])$' then
+    raise exception 'invalid song_id';
+  end if;
+  if length(p_title) > 200 then raise exception 'title too long'; end if;
+  -- 限流檢查與計數在同一步完成，不多跑一趟
+  if p_ip_hash <> '' then
+    delete from public.rate_limit_hits where hit_at < now() - interval '2 minutes';
+    select count(*) into recent_count from public.rate_limit_hits
+      where ip_hash = p_ip_hash and hit_at > now() - interval '1 minute';
+    if recent_count >= 10 then raise exception 'rate_limited'; end if;
+    insert into public.rate_limit_hits (ip_hash) values (p_ip_hash);
+  end if;
+  insert into public.play_logs (user_id, song_id, title, plays, last_played)
+  values (p_user_id, p_song_id, p_title, 1, now())
+  on conflict (user_id, song_id) do update
+    set plays = play_logs.plays + 1, title = excluded.title, last_played = now()
+    where play_logs.last_played < now() - interval '30 seconds';
+end;
+$$;
+revoke all on function public.increment_play(text,text,text,text) from public;
+grant execute on function public.increment_play(text,text,text,text) to anon;

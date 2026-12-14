@@ -58,11 +58,19 @@ export async function onRequest(context) {
   const supabase = getSupabaseClient(env);
   if (!supabase) return jsonResponse({ error: 'Service unavailable' }, 503);
   try {
+    // IP 雜湊（不可逆）供資料庫層限流：所有實例共用同一計數，繞不過
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip));
+    const ipHash = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('');
     const { error } = await supabase.rpc('increment_play', {
       p_user_id: userId,
       p_song_id: songId,
       p_title: SONG_TITLES[songId],
+      p_ip_hash: ipHash,
     });
+    if (error && /rate_limited/.test(error.message || '')) {
+      return jsonResponse({ error: 'Too many requests' }, 429);
+    }
     if (error) return jsonResponse({ error: 'Service unavailable' }, 503);
     return jsonResponse({ success: true }, 200);
   } catch {
