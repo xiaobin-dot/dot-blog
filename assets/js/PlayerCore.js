@@ -769,8 +769,7 @@ export function loadTrack(originalIndex) {
 function handleTrackEnd() {
     const { playMode, currentTrackIndex, currentPlaylist } = getState();
 
-    // 增量播放次數
-    incrementPlayCount();
+    // 播放次數已在達到統計門檻時計入（本地與全球同一口徑），播完不重複計
     renderPlaylist(); // 只更新次數顯示，佇列順序凍結不重排
     saveSettings(); 
     
@@ -851,9 +850,9 @@ function tickPlaybackSecond() {
         scoreAccumulatorSeconds -= 60;
         try { addMusicScore(); } catch (e) { console.warn('音樂計分失敗:', e); }
     }
-    // 全球統計：僅 global 模式、同一首載入累計滿 30 秒送一次
+    // 播放統計（本地與全球同一口徑）：同一首載入達到門檻只計一次
     const { dataMode, currentPlaylist, currentTrackIndex } = getState();
-    if (dataMode !== 'global' || statsSentForLoad) return;
+    if (statsSentForLoad) return;
     if (currentTrackIndex < 0 || currentTrackIndex >= currentPlaylist.length) return;
     const track = currentPlaylist[currentTrackIndex];
     if (statsTrackKey !== `${track.originalIndex}:${track.id}`) return;
@@ -865,7 +864,10 @@ function tickPlaybackSecond() {
         ? Math.min(30, duration / 2) : 30;
     if (statsAccumulatedSeconds >= threshold) {
         statsSentForLoad = true;
-        trackPlayToDatabase(track.id);
+        // 本地次數立即 +1 並刷新顯示；global 模式再送全球統計
+        incrementPlayCount();
+        renderPlaylist();
+        if (dataMode === 'global') trackPlayToDatabase(track.id);
     }
 }
 
