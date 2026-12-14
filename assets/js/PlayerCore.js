@@ -827,64 +827,76 @@ function handleTrackEnd() {
 
 
 function incrementPlayCount() {
-    const { currentTrackIndex, currentPlaylist, trackPlayCounts } = getState();
-
+    const { trackPlayCounts } = getState();
     const track = MASTER_TRACK_LIST.find(t => t.originalIndex === playingOriginalIndex);
     if (track) {
         const key = track.originalIndex;
-        
         const newCounts = { ...trackPlayCounts };
-        newCounts[key] = (newCounts[key] || 0) + 1; 
+        newCounts[key] = (newCounts[key] || 0) + 1;
         setState({ trackPlayCounts: newCounts });
-        
         try {
             localStorage.setItem(STORAGE_KEYS.PLAY_COUNT, JSON.stringify(newCounts));
         } catch (e) {
             console.warn('無法儲存播放次數到 LocalStorage.', e);
         }
-        
-        
-        if (indexToPlay !== -1) {
-            // 🎯 關鍵修正：將 playTrack 替換為直接設置索引並加載，避免重複觸發 play 事件
-            // 注意：我們不需要在這裡調用 playTrack，因為 audio.play() 已經在觸發此函數了
-            
-            // 1. 確保音頻元素已經載入正確的音源（如果 playTrack 之前設置過）
-            // 如果您信任 `currentTrackIndex` 是正確的，則不需要重新 load。
-            // 為了簡潔和最小破壞，我們假設 `playTrack` 的邏輯是好的，但我們只需要移除 `return`。
-            
-            // 由於 `playTrack` 會調用 `audio.play()`，這會再次觸發 `handlePlay`，導致**無限遞歸**。
-            // 
-            // ⭐️ 真正修正：如果 isStoppedAtEnd 為 true，我們只需要確保音頻已經被載入到正確的位置，
-            // 並且讓外部的 `audio.play()` 執行，然後繼續執行計時器設置。
-            
-            // 這裡不應調用 `playTrack`。我們只需更新狀態並讓流程繼續。
-            setState({ currentTrackIndex: indexToPlay });
-            
-            // 由於用戶已經按下了播放，音頻已經在播放（或緩衝中），所以我們讓流程繼續執行下方的計時器啟動。
-        }
     }
-    // --- 核心 Bug 修正邏輯結束 (已調整) ---
-    // 之前在這裡有一個 `return;`，現在移除了它。
+}
 
-    
+// 每實際播放 1 秒呼叫一次（pause 時 interval 被清，故暫停不累計）
+function tickPlaybackSecond() {
+    if (DOM_ELEMENTS.audio.paused) return;
+    // 音樂計分：每累計 60 秒一次（累加器保留跨暫停）
+    scoreAccumulatorSeconds++;
+    if (scoreAccumulatorSeconds >= 60) {
+        scoreAccumulatorSeconds -= 60;
+        try { addMusicScore(); } catch (e) { console.warn('音樂計分失敗:', e); }
+    }
+    // 全球統計：僅 global 模式、同一首載入累計滿 30 秒送一次
+    const { dataMode, currentPlaylist, currentTrackIndex } = getState();
+    if (dataMode !== 'global' || statsSentForLoad) return;
+    if (currentTrackIndex < 0 || currentTrackIndex >= currentPlaylist.length) return;
+    const track = currentPlaylist[currentTrackIndex];
+    if (statsTrackKey !== `${track.originalIndex}:${track.id}`) return;
+    statsAccumulatedSeconds++;
+    if (statsAccumulatedSeconds >= 30) {
+        statsSentForLoad = true;
+        trackPlayToDatabase(track.id);
+    }
+}
+
+function handlePlay() {
+    let {
+        listenIntervalId, scoreTimerIntervalId, lyricsIntervalId,
+        currentTrackIndex, currentPlaylist, isStoppedAtEnd
+    } = getState();
+
+    if (isStoppedAtEnd) {
+        // 列表結束後再按播放：從目前索引重新載入
+        const indexToPlay = (currentTrackIndex >= 0 && currentTrackIndex < currentPlaylist.length)
+            ? currentTrackIndex : 0;
+        if (indexToPlay !== -1) {
+            setState({ currentTrackIndex: indexToPlay });
+        }
+        setState({ isStoppedAtEnd: false });
+    }
+
     shouldAutoplay = true;
-    // 這些邏輯必須在 play 事件發生後執行，它們不應該被上面的 isStoppedAtEnd 邏輯阻止！
 
     if (listenIntervalId === null) {
         listenIntervalId = setInterval(updateTotalListenTime, 1000);
         setState({ listenIntervalId });
     }
-    
+
     if (scoreTimerIntervalId === null) {
         scoreTimerIntervalId = setInterval(tickPlaybackSecond, 1000);
         setState({ scoreTimerIntervalId });
     }
 
     if (lyricsIntervalId === null) {
-        lyricsIntervalId = setInterval(syncLyrics, 100); 
-        setState({ lyricsIntervalId }); 
+        lyricsIntervalId = setInterval(syncLyrics, 100);
+        setState({ lyricsIntervalId });
     }
-    
+
     // 統計不在 play 事件直接送出：由 tickPlaybackSecond 累計滿 30 秒才送。
     // 若是初始化後直接按播放（未經 playTrack），在此建立統計鍵。
     if (currentTrackIndex >= 0 && currentTrackIndex < currentPlaylist.length) {
@@ -894,8 +906,7 @@ function incrementPlayCount() {
         }
     }
 
-
-    saveSettings(); 
+    saveSettings();
 }
 
 
