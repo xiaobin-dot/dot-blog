@@ -105,6 +105,8 @@ async function fetchGlobalPlayCounts() {
                 counts[key] = value;
             }
         }
+        // 成功後恢復模式標籤，否則會一直停在「載入中...」
+        updateDataModeUI();
         return counts;
     } catch (error) {
         // 失敗靜默降級 local（無 alert 打擾使用者）
