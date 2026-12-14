@@ -843,56 +843,6 @@ function incrementPlayCount() {
             console.warn('無法儲存播放次數到 LocalStorage.', e);
         }
         
-        if (typeof gtag === 'function') {
-            gtag('event', 'song_played', {
-                'song_index': key,           
-                'song_title': track.title    
-            });
-            console.log(`GA4 事件發送成功: song_played, 歌曲ID: ${key}, 標題: ${track.title}`);
-        } 
-    }
-}
-
-// 每實際播放 1 秒呼叫一次（pause 時 interval 被清，故暫停不累計）
-function tickPlaybackSecond() {
-    if (DOM_ELEMENTS.audio.paused) return;
-    // 音樂計分：每累計 60 秒一次（累加器保留跨暫停，見檔首註明）
-    scoreAccumulatorSeconds++;
-    if (scoreAccumulatorSeconds >= 60) {
-        scoreAccumulatorSeconds -= 60;
-        try { addMusicScore(); } catch (e) { console.warn('音樂計分失敗:', e); }
-    }
-    // 全球統計：僅 global 模式、同一首載入累計滿 30 秒送一次
-    const { dataMode, currentPlaylist, currentTrackIndex } = getState();
-    if (dataMode !== 'global' || statsSentForLoad) return;
-    if (currentTrackIndex < 0 || currentTrackIndex >= currentPlaylist.length) return;
-    const track = currentPlaylist[currentTrackIndex];
-    if (statsTrackKey !== `${track.originalIndex}:${track.id}`) return;
-    statsAccumulatedSeconds++;
-    if (statsAccumulatedSeconds >= 30) {
-        statsSentForLoad = true;
-        trackPlayToDatabase(track.id);
-    }
-}
-
-function handlePlay() {
-    let { 
-        listenIntervalId, scoreTimerIntervalId, lyricsIntervalId, 
-        currentTrackIndex, currentPlaylist, isStoppedAtEnd
-    } = getState(); 
-
-    // --- 核心 Bug 修正邏輯：處理停止後點擊播放 ---
-    if (isStoppedAtEnd === true) { 
-    
-        setState({ isStoppedAtEnd: false }); 
-        
-        let indexToPlay = currentTrackIndex; 
-        
-        if (indexToPlay === -1 && currentPlaylist.length > 0) {
-            indexToPlay = 0; 
-        } else if (indexToPlay >= currentPlaylist.length) {
-            indexToPlay = 0;
-        }
         
         if (indexToPlay !== -1) {
             // 🎯 關鍵修正：將 playTrack 替換為直接設置索引並加載，避免重複觸發 play 事件
