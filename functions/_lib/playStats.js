@@ -76,7 +76,8 @@ export function getSupabaseClient(env) {
   // Least privilege: the anon key may only execute the two RPCs defined
   // in docs/supabase.sql. A service-role key also works but bypasses RLS,
   // so it is only a fallback and must stay server-side.
-  const key = env?.SUPABASE_ANON_KEY || env?.SUPABASE_SERVICE_ROLE_KEY;
+  // 只用 anon key（權限被 RLS 和 RPC 限制）；不用 service_role，避免誤設時繞過所有保護
+  const key = env?.SUPABASE_ANON_KEY;
   if (!url || !key) return null;
   let parsed;
   try {

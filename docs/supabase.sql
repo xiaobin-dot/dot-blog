@@ -41,6 +41,17 @@ security definer
 set search_path = public
 as $$
 begin
+  -- 資料庫層校驗（防灌水）：即使 anon key 外洩繞過網站 API，
+  -- 也只能寫入合法格式的 user_id 和歌單內的 song_id
+  if p_user_id !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
+    raise exception 'invalid user_id';
+  end if;
+  if p_song_id !~ '^s([0-9]|1[0-9]|2[0-3])$' then
+    raise exception 'invalid song_id';
+  end if;
+  if length(p_title) > 200 then
+    raise exception 'title too long';
+  end if;
   insert into public.play_logs (user_id, song_id, title, plays, last_played)
   values (p_user_id, p_song_id, p_title, 1, now())
   on conflict (user_id, song_id) do update
