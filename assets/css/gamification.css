@@ -172,3 +172,12 @@
     }
     body { padding-bottom: 76px; }
 }
+
+/* 頁面底部留白：固定積分條不遮住頁尾版權文字 */
+body { padding-bottom: 90px; }
+
+/* 關閉主題 intro 淡入動畫：換頁時內容先整片透明再出現的全白閃爍由此而來 */
+#main, .masthead, .page__footer, .page__hero, .page__hero--overlay {
+    animation: none !important;
+    -webkit-animation: none !important;
+}

@@ -39,6 +39,22 @@ let basePlaylist = null;
 // 實際正在播的歌（與佇列索引分離：搜尋後它可能不在佇列內）
 let playingOriginalIndex = -1;
 
+// 輕量提示框：短暫顯示後自動消失，用於定時設置等操作回饋，避免覆寫播放標題
+let toastTimer = null;
+function showToast(message) {
+    let toast = document.getElementById('player-toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'player-toast';
+        toast.style.cssText = 'position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:10px 18px;border-radius:6px;z-index:1002;font-weight:bold;box-shadow:0 4px 8px rgba(0,0,0,.2);';
+        document.body.appendChild(toast);
+    }
+    toast.textContent = message;
+    toast.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { toast.style.display = 'none'; }, 3000);
+}
+
 function resetStatsForTrack(track) {
     statsTrackKey = track ? `${track.originalIndex}:${track.id}` : null;
     statsAccumulatedSeconds = 0;
@@ -162,7 +178,8 @@ function renderLyrics() {
     if (!currentLRC || currentLRC.length === 0) {
         const placeholder = document.createElement('p');
         placeholder.id = 'lyrics-placeholder';
-        placeholder.textContent = '沒有找到歌詞。';
+        // 未播放任何歌時顯示引導；已選歌但無歌詞才說暫無歌詞
+        placeholder.textContent = DOM_ELEMENTS.audio.currentSrc ? '純音樂，暫無歌詞。' : '選一首歌，歌詞會顯示在這裡。';
         contentDiv.appendChild(placeholder);
         return;
     }
@@ -363,10 +380,9 @@ export function setSleepTimer(minutes) {
     });
     
     DOM_ELEMENTS.timerToggleButton.textContent = `定時 (${minutes} 分鐘)`;
-    DOM_ELEMENTS.playerTitle.textContent = `定時器已設置：${minutes} 分鐘後自動關閉`;
-    if (DOM_ELEMENTS.audio.paused) {
-        DOM_ELEMENTS.audio.play();
-    }
+    // 設定定時只設定時，不自動開播（睡前設定時被歌聲嚇到是壞體驗）；
+    // 提示用通知框顯示，不覆寫「正在播放」標題
+    showToast(`定時器已設置：${minutes} 分鐘後自動關閉`);
 }
 
 export function clearSleepTimer() {
@@ -387,7 +403,7 @@ export function clearSleepTimer() {
     
     DOM_ELEMENTS.timerToggleButton.textContent = "定時 (未設定)";
     DOM_ELEMENTS.remainingTimerSpan.textContent = "--:--";
-    DOM_ELEMENTS.playerTitle.textContent = "已取消定時器";
+    // 取消提示同樣走通知框，不覆寫標題（setSleepTimer 內部呼叫 clear 時不彈提示由呼叫端控制）
 }
 
 
@@ -703,10 +719,14 @@ function filterPlaylist() {
     // 搜尋不打斷播放：正在播的歌在新佇列內就重映射索引，不在就標記 -1（播完按新佇列走）
     const newIndex = queue.findIndex(t => t.originalIndex === playingOriginalIndex);
     setState({ currentPlaylist: queue, currentTrackIndex: newIndex });
-    if (queue.length === 0 && DOM_ELEMENTS.audio.paused) {
-        DOM_ELEMENTS.playerTitle.textContent = `未找到與 "${searchText}" 相關的歌曲。`;
-    }
     renderPlaylist();
+    if (queue.length === 0) {
+        // 無結果時在歌單區顯示說明，而不是整片空白讓人以為歌單消失
+        const li = document.createElement('li');
+        li.textContent = `未找到與「${searchText}」相關的歌曲，清空搜尋框可恢復完整歌單。`;
+        li.style.cursor = 'default';
+        DOM_ELEMENTS.playlistUl.appendChild(li);
+    }
 }
 
 
@@ -1149,7 +1169,9 @@ function bindEventListeners() {
     DOM_ELEMENTS.audio.addEventListener('error', handleAudioError, true); 
 
     // 搜索欄事件
-    DOM_ELEMENTS.playlistSearchInput.addEventListener('input', debounce(filterPlaylist, 300));
+    // 即時篩選：input 事件 + 中文輸入法選字結束（compositionend）都觸發，不必按 Enter
+    DOM_ELEMENTS.playlistSearchInput.addEventListener('input', debounce(filterPlaylist, 200));
+    DOM_ELEMENTS.playlistSearchInput.addEventListener('compositionend', filterPlaylist);
     
     // 主題切換事件
     DOM_ELEMENTS.themeToggleBtn.addEventListener('click', (e) => {

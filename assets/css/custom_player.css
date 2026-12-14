@@ -295,7 +295,7 @@ button:focus, button:active,
 /* ------------------------------------ */
 
 .lyrics-container {
-    height: 120px; /* 統一高度，比 100px 稍高一點，讓滾動效果更明顯 */
+    height: 180px; /* 桌面顯示約 5 行歌詞；手機在下方媒體查詢收矮 */
     overflow-y: scroll; /* 允許垂直滾動 */
     margin: 15px 0;
     padding: 10px 15px;
@@ -344,3 +344,8 @@ button:focus, button:active,
     font-weight: bold;
 }
 
+
+/* 手機歌詞框收矮，避免佔太多畫面且底部切半行 */
+@media (max-width: 600px) {
+    .lyrics-container { height: 140px; }
+}
