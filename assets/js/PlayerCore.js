@@ -624,6 +624,14 @@ export function togglePlayMode() {
     
     updateModeUI();
     DOM_ELEMENTS.playerTitle.textContent = `已切換到 ${DOM_ELEMENTS.modeButton.textContent.replace('[ 模式: ', '').replace(' ]', '')}`;
+    // 模式提示短暫顯示 2 秒後切回正在播放標題
+    clearTimeout(window.__modeTitleTimer);
+    window.__modeTitleTimer = setTimeout(() => {
+        const t = MASTER_TRACK_LIST.find(x => x.originalIndex === playingOriginalIndex);
+        if (t && !DOM_ELEMENTS.audio.paused) {
+            DOM_ELEMENTS.playerTitle.textContent = `正在播放：${t.title}`;
+        }
+    }, 2000);
     saveSettings(); 
 }
 
