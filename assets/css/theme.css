@@ -317,3 +317,8 @@ body.night-mode #weather-info, body.dark-theme #weather-info {
 
 /* 選單下拉不洗白全頁 */
 .greedy-nav .hidden-links { background: #fff; }
+
+/* 主題切換漸變：背景與文字色 0.3 秒平滑過渡，避免硬跳變閃爍 */
+body, .page__footer {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
