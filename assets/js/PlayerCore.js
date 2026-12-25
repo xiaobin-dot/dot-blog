@@ -113,7 +113,7 @@ async function fetchGlobalPlayCounts() {
         console.warn('獲取全球播放次數失敗，已降級為本地統計:', error);
         setState({ dataMode: 'local' });
         updateDataModeUI();
-        saveSettings();
+        // 不 saveSettings：只本次降級，不改寫使用者偏好
         return {};
     }
 }
@@ -830,7 +830,7 @@ function handleTrackEnd() {
     
     if (playMode === 1) {
         // 單曲循環視為新一次載入播放，統計重新累計
-        const loopTrack = currentPlaylist[currentTrackIndex];
+        const loopTrack = MASTER_TRACK_LIST.find(t => t.originalIndex === playingOriginalIndex) || currentPlaylist[currentTrackIndex];
         if (loopTrack) resetStatsForTrack(loopTrack);
         setState({ currentLyricIndex: -1, isStoppedAtEnd: false });
         DOM_ELEMENTS.audio.currentTime = 0; 
