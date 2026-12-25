@@ -992,6 +992,8 @@ function handleTimeUpdate() {
 }
 
 function handleAudioError(e) {
+    // 初始化未播放時的載入錯誤不顯示（空音源觸發的假報錯）
+    if (!shouldAutoplay && DOM_ELEMENTS.audio.paused && DOM_ELEMENTS.audio.currentTime === 0) return;
     const audio = DOM_ELEMENTS.audio;
     // <source> 子元素的 error 事件上 audio.error 可能為 null，視為 SRC_NOT_SUPPORTED
     const isSourceError = e.target && e.target.tagName === 'SOURCE';
