@@ -943,6 +943,8 @@ function handlePlay() {
     }
 
     shouldAutoplay = true;
+    const playingTrack = MASTER_TRACK_LIST.find(t => t.originalIndex === playingOriginalIndex);
+    if (playingTrack) DOM_ELEMENTS.playerTitle.textContent = `正在播放：${playingTrack.title}`;
 
     if (listenIntervalId === null) {
         listenIntervalId = setInterval(updateTotalListenTime, 1000);
@@ -973,6 +975,10 @@ function handlePlay() {
 
 
 function handlePause() {
+    const pausedTrack = MASTER_TRACK_LIST.find(t => t.originalIndex === playingOriginalIndex);
+    if (pausedTrack && !DOM_ELEMENTS.audio.ended) {
+        DOM_ELEMENTS.playerTitle.textContent = `已暫停：${pausedTrack.title}`;
+    }
     const { listenIntervalId, scoreTimerIntervalId, lyricsIntervalId } = getState(); // 🌟 修正：確保解構 lyricsIntervalId
 
     if (listenIntervalId !== null) {

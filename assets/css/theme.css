@@ -314,3 +314,6 @@ body.night-mode #weather-info, body.dark-theme #weather-info {
 .page__footer-copyright {
     color: var(--secondary-text);
 }
+
+/* 選單下拉不洗白全頁 */
+.greedy-nav .hidden-links { background: #fff; }

@@ -14,7 +14,7 @@ robots: "noindex, nofollow"
 
 <div style="text-align:center; margin-bottom:20px;">
   <h2>👋 歡迎來到我的個人博客</h2>
-  <p style="font-size:1.1em; color:#f0f0f0;text-shadow:0 1px 3px rgba(0,0,0,.7);">這裡是我的寫作與思考空間，你可以在下方找到不同主題的內容。</p>
+  <p style="font-size:1.1em; color:#333;">這裡是我的寫作與思考空間，你可以在下方找到不同主題的內容。</p>
 </div>
 
 <!-- ====== 全站統計資訊（精準版） ====== -->
