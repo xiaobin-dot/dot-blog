@@ -106,7 +106,14 @@ self.addEventListener('fetch', (event) => {
         return cached;
       }
       // 無緩存：請求完整檔案，流式返回，後台緩存副本
-      const response = await fetch(cacheKey);
+      // 完整請求失敗時退回原始請求（保留 Range），保證能播優先於緩存
+      let response;
+      try {
+        response = await fetch(cacheKey);
+        if (!response || response.status !== 200) throw new Error('full fetch failed');
+      } catch {
+        return fetch(request);
+      }
       if (response && response.status === 200) {
         const copy = response.clone();
         event.waitUntil(
