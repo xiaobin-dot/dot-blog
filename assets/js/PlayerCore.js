@@ -504,7 +504,7 @@ function setTrackSources(track, startIndex = 0, resumeTime = 0) {
             sourceEl.src = srcUrl;
             cacheTrackInBackground(srcUrl);
         }
-        audio.load();
+        if (shouldAutoplay || resumeTime > 0) audio.load();
         if (resumeTime > 0 && Number.isFinite(resumeTime)) {
             audio.addEventListener('loadedmetadata', function restore() {
                 audio.removeEventListener('loadedmetadata', restore);
