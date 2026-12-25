@@ -4,7 +4,7 @@
 // not the current versions are deleted on activate, so other apps sharing
 // the origin keep their caches.
 const STATIC_CACHE = 'blog-static-v3';
-const AUDIO_CACHE = 'blog-audio-v3';
+const AUDIO_CACHE = 'blog-audio-v4';
 const CURRENT_CACHES = [STATIC_CACHE, AUDIO_CACHE];
 const MAX_AUDIO_ITEMS = 50;
 const AUDIO_HOSTS = new Set([
@@ -67,27 +67,54 @@ self.addEventListener('fetch', (event) => {
   let url;
   try { url = new URL(request.url); } catch { return; }
   if (url.pathname.startsWith('/api/')) return;
-  if (request.headers.has('range')) return;
 
   const sameOrigin = url.origin === self.location.origin;
 
-  // Audio: cache-first, only from the audio gateway or same origin, and
-  // never store signed/tokenised URLs.
+  // 音頻：完整檔案為核心、Range 為讀取接口。
+  // 有完整緩存時，普通請求直接返回，Range 請求從完整檔案截取對應
+  // 字節構造 206 響應（拖進度條也走緩存）。
+  // 無緩存時向 CDN 請求完整檔案（忽略 Range），響應流立即交給播放器
+  // 邊播邊下，副本在後台寫入緩存，不阻塞首次播放。
   if (request.destination === 'audio') {
     if (!sameOrigin && !AUDIO_HOSTS.has(url.hostname)) return;
     if (hasSensitiveQuery(url)) return;
-    event.respondWith(
-      caches.open(AUDIO_CACHE).then(async (cache) => {
-        const cached = await cache.match(request);
-        if (cached) return cached;
-        const response = await fetch(request);
-        if (response && response.status === 200) {
-          await cache.put(request, response.clone());
-          await trimAudioCache(cache);
+    event.respondWith((async () => {
+      const cache = await caches.open(AUDIO_CACHE);
+      // 緩存鍵用去掉查詢串的 URL，同一首歌不同 CDN 來源各自緩存
+      const cacheKey = url.origin + url.pathname;
+      const cached = await cache.match(cacheKey);
+      const range = request.headers.get('range');
+      if (cached) {
+        if (!range) return cached;
+        const buf = await cached.arrayBuffer();
+        const m = /bytes=(\d*)-(\d*)/.exec(range);
+        if (m) {
+          let start = m[1] === '' ? buf.byteLength - Number(m[2]) : Number(m[1]);
+          let end = m[2] === '' || m[1] === '' ? buf.byteLength - 1 : Math.min(Number(m[2]), buf.byteLength - 1);
+          start = Math.max(0, start);
+          if (start < buf.byteLength && end >= start) {
+            return new Response(buf.slice(start, end + 1), {
+              status: 206,
+              headers: {
+                'Content-Type': cached.headers.get('Content-Type') || 'audio/mp4',
+                'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`,
+                'Accept-Ranges': 'bytes',
+              },
+            });
+          }
         }
-        return response;
-      })
-    );
+        return cached;
+      }
+      // 無緩存：請求完整檔案，流式返回，後台緩存副本
+      const response = await fetch(cacheKey);
+      if (response && response.status === 200) {
+        const copy = response.clone();
+        event.waitUntil(
+          cache.put(cacheKey, copy).then(() => trimAudioCache(cache)).catch(() => {})
+        );
+      }
+      return response;
+    })());
     return;
   }
 
