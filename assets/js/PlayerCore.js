@@ -483,35 +483,31 @@ function setTrackSources(track, startIndex = 0, resumeTime = 0) {
     audio.removeAttribute('src');
     if (currentSources.length === 0) return false;
     const sourceEl = document.createElement('source');
-    sourceEl.src = currentSources[currentSourceIndex];
-    // 有本地緩存就換成本地 Blob 播放；沒有就後台下載緩存供下次用
     const srcUrl = currentSources[currentSourceIndex];
-    getCachedBlobUrl(srcUrl).then(blobUrl => {
-        if (blobUrl && currentSources[currentSourceIndex] === srcUrl && audio.paused) {
-            if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
-            currentBlobUrl = blobUrl;
-            const t = audio.currentTime || 0;
-            sourceEl.src = blobUrl;
-            audio.load();
-            if (t > 0) audio.addEventListener('loadedmetadata', function r() {
-                audio.removeEventListener('loadedmetadata', r);
-                try { audio.currentTime = t; } catch {}
-            });
-            if (shouldAutoplay) audio.play().catch(() => {});
-        } else {
-            cacheTrackInBackground(srcUrl);
-        }
-    });
-    const mime = getMimeType(currentSources[currentSourceIndex]);
+    const mime = getMimeType(srcUrl);
     if (mime) sourceEl.type = mime;
     audio.appendChild(sourceEl);
-    audio.load();
-    if (resumeTime > 0 && Number.isFinite(resumeTime)) {
-        audio.addEventListener('loadedmetadata', function restore() {
-            audio.removeEventListener('loadedmetadata', restore);
-            try { audio.currentTime = resumeTime; } catch { /* 忽略 */ }
-        });
-    }
+    // 先查本地緩存再 load，避免二次播放先走 CDN 流量；
+    // 無緩存才用 CDN 播放並後台下載緩存供下次用
+    getCachedBlobUrl(srcUrl).then(blobUrl => {
+        if (currentSources[currentSourceIndex] !== srcUrl) return;
+        if (blobUrl) {
+            if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+            currentBlobUrl = blobUrl;
+            sourceEl.src = blobUrl;
+        } else {
+            sourceEl.src = srcUrl;
+            cacheTrackInBackground(srcUrl);
+        }
+        audio.load();
+        if (resumeTime > 0 && Number.isFinite(resumeTime)) {
+            audio.addEventListener('loadedmetadata', function restore() {
+                audio.removeEventListener('loadedmetadata', restore);
+                try { audio.currentTime = resumeTime; } catch { /* 忽略 */ }
+            });
+        }
+        if (shouldAutoplay) audio.play().catch(() => {});
+    });
     return true;
 }
 
