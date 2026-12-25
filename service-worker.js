@@ -67,6 +67,7 @@ self.addEventListener('fetch', (event) => {
   let url;
   try { url = new URL(request.url); } catch { return; }
   if (url.pathname.startsWith('/api/')) return;
+  if (request.headers.has('range')) return;
 
   const sameOrigin = url.origin === self.location.origin;
 
