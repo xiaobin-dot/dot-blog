@@ -555,9 +555,7 @@ export function playTrack(index) {
         }
 
         DOM_ELEMENTS.playerTitle.textContent = `正在播放：${track.title}`;
-        DOM_ELEMENTS.audio.play().catch(error => {
-            console.error("自動播放失敗，可能是瀏覽器限制：", error);
-        });
+        // play 由 setTrackSources 的緩存檢查回調觸發，避免雙重載入
         updatePlaylistHighlight();
         window.location.hash = `song-index-${track.originalIndex}`;
     } else if (index === currentPlaylist.length) {
@@ -742,6 +740,7 @@ function sortPlaylistByPlayCount() {
         ? currentPlaylist[currentTrackIndex].originalIndex 
         : -1; 
         
+    basePlaylist = sortableList;
     setState({ currentPlaylist: sortableList });
     currentPlaylist = sortableList; // 更新本地引用
 
@@ -897,10 +896,10 @@ function tickPlaybackSecond() {
         try { addMusicScore(); } catch (e) { console.warn('音樂計分失敗:', e); }
     }
     // 播放統計（本地與全球同一口徑）：同一首載入達到門檻只計一次
-    const { dataMode, currentPlaylist, currentTrackIndex } = getState();
+    const { dataMode } = getState();
     if (statsSentForLoad) return;
-    if (currentTrackIndex < 0 || currentTrackIndex >= currentPlaylist.length) return;
-    const track = currentPlaylist[currentTrackIndex];
+    const track = MASTER_TRACK_LIST.find(t => t.originalIndex === playingOriginalIndex);
+    if (!track) return;
     if (statsTrackKey !== `${track.originalIndex}:${track.id}`) return;
     statsAccumulatedSeconds++;
     // 統計門檻取小：歌曲時長 50% 與 30 秒取較小者
@@ -1011,8 +1010,7 @@ function handleAudioError(e) {
     if (!sourceErrorHandling && currentSourceIndex + 1 < currentSources.length) {
         sourceErrorHandling = true;
         const resumeTime = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
-        const { currentPlaylist, currentTrackIndex } = getState();
-        const track = currentPlaylist[currentTrackIndex];
+        const track = MASTER_TRACK_LIST.find(t => t.originalIndex === playingOriginalIndex);
         console.warn(`音源 ${currentSourceIndex + 1}/${currentSources.length} 失敗，嘗試下一個。`);
         if (track && setTrackSources(track, currentSourceIndex + 1, resumeTime)) {
             if (shouldAutoplay) {
@@ -1291,8 +1289,8 @@ document.addEventListener('click', (e) => {
 
 
 // --- 初始啟動 (DOMContentLoaded) ---
-document.addEventListener('DOMContentLoaded', () => {
-    initializePlayer(); 
+document.addEventListener('DOMContentLoaded', async () => {
+    await initializePlayer();
     handleUrlAnchor(true);
 });
 
