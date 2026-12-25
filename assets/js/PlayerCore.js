@@ -491,17 +491,20 @@ function setTrackSources(track, startIndex = 0, resumeTime = 0) {
     const srcUrl = currentSources[currentSourceIndex];
     const mime = getMimeType(srcUrl);
     if (mime) sourceEl.type = mime;
+    sourceEl.src = srcUrl;
     audio.appendChild(sourceEl);
-    // 先查本地緩存再 load，避免二次播放先走 CDN 流量；
-    // 無緩存才用 CDN 播放並後台下載緩存供下次用
-    getCachedBlobUrl(srcUrl).then(blobUrl => {
+    // 查本地緩存：命中換 Blob 零流量；超時/未命中用 CDN 並後台緩存
+    const cacheCheck = Promise.race([
+        getCachedBlobUrl(srcUrl),
+        new Promise(r => setTimeout(() => r(null), 400)),
+    ]);
+    cacheCheck.then(blobUrl => {
         if (currentSources[currentSourceIndex] !== srcUrl) return;
         if (blobUrl) {
             if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
             currentBlobUrl = blobUrl;
             sourceEl.src = blobUrl;
         } else {
-            sourceEl.src = srcUrl;
             cacheTrackInBackground(srcUrl);
         }
         if (shouldAutoplay || resumeTime > 0) audio.load();
