@@ -99,7 +99,7 @@ export function saveSettings() {
             localStorage.removeItem(STORAGE_KEYS.LAST_ORIGINAL_INDEX); 
         }
         
-        if (DOM_ELEMENTS.audio.currentTime > 0 && !DOM_ELEMENTS.audio.paused) {
+        if (DOM_ELEMENTS.audio.currentTime > 0) {
              // 只有在播放器沒有手動暫停時，才保存時間，避免在結束時保存 0
              localStorage.setItem(STORAGE_KEYS.LAST_TIME, DOM_ELEMENTS.audio.currentTime);
         } else {
@@ -158,7 +158,8 @@ export function loadSavedSettings() {
                 // 將上次播放的索引暫存，供 PlayerCore 初始化時查找
                 window.__LAST_PLAYED_ORIGINAL_INDEX = originalIndex;
             } else {
-                 localStorage.removeItem(STORAGE_KEYS.LAST_ORIGINAL_INDEX); 
+                 localStorage.removeItem(STORAGE_KEYS.LAST_ORIGINAL_INDEX);
+                 window.__LAST_PLAYED_ORIGINAL_INDEX = -1;
             }
         } else {
              window.__LAST_PLAYED_ORIGINAL_INDEX = -1;

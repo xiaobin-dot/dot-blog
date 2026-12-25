@@ -211,7 +211,7 @@ function syncLyrics() {
     let nextIndex = currentLyricIndex;
 
     // 優化：從當前索引（或前一行）開始查找，而不是從頭開始
-    const startIndex = Math.max(0, currentLyricIndex); 
+    const startIndex = (currentLyricIndex >= 0 && currentLRC[currentLyricIndex] && currentLRC[currentLyricIndex].time > currentTime) ? 0 : Math.max(0, currentLyricIndex); 
 
     for (let i = startIndex; i < currentLRC.length; i++) {
         // 如果當前時間大於或等於歌詞的時間戳
@@ -277,7 +277,7 @@ function applyTheme(desiredTheme, isManual = false) {
     let themeToApply = desiredTheme;
     let modeText = '【手動】';
     if (isManual) {
-        try { localStorage.setItem(STORAGE_KEYS.THEME, desiredTheme); } catch { /* 忽略 */ }
+        try { localStorage.setItem(STORAGE_KEYS.THEME, desiredTheme === THEMES.LIGHT ? 'light-manual' : desiredTheme); } catch { /* 忽略 */ }
     }
     else if (desiredTheme === THEMES.LIGHT) {
         themeToApply = getSystemThemeBasedOnTime();
@@ -308,11 +308,13 @@ function initializeTheme() {
     let storedTheme = null;
     try { storedTheme = localStorage.getItem(STORAGE_KEYS.THEME); } catch { /* 忽略 */ }
 
-    if (storedTheme && Object.values(THEMES).includes(storedTheme)) {
+    if (storedTheme === 'light-manual') {
+        applyTheme(THEMES.LIGHT, true);
+    } else if (storedTheme && Object.values(THEMES).includes(storedTheme)) {
         if (storedTheme === THEMES.LIGHT) {
-             applyTheme(THEMES.LIGHT, false); 
+             applyTheme(THEMES.LIGHT, false);
         } else {
-             applyTheme(storedTheme, true); 
+             applyTheme(storedTheme, true);
         }
     } else {
         applyTheme(THEMES.LIGHT, false);
