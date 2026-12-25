@@ -461,7 +461,12 @@ async function cacheTrackInBackground(url) {
         const cache = await caches.open(AUDIO_CACHE_NAME);
         if (await cache.match(url)) return;
         const resp = await fetch(url);
-        if (resp && resp.status === 200) await cache.put(url, resp);
+        if (resp && resp.status === 200) {
+            await cache.put(url, resp);
+            // 上限 50 首，先進先出淘汰
+            const keys = await cache.keys();
+            for (let i = 0; i < keys.length - 50; i++) await cache.delete(keys[i]);
+        }
     } catch { /* 緩存失敗不影響播放 */ }
 }
 async function getCachedBlobUrl(url) {
