@@ -78,45 +78,36 @@ self.addEventListener('fetch', (event) => {
   if (request.destination === 'audio') {
     if (!sameOrigin && !AUDIO_HOSTS.has(url.hostname)) return;
     if (hasSensitiveQuery(url)) return;
+    const cacheKey = url.origin + url.pathname;
+    const range = request.headers.get('range');
+    // 先查緩存（同步決策需要 waitUntil 內的異步，改用 respondWith 包裹；
+    // 無緩存時 fetch(request) 原樣轉發，Android 實測可用與否見下方註解）
     event.respondWith((async () => {
       const cache = await caches.open(AUDIO_CACHE);
-      // 緩存鍵用去掉查詢串的 URL，同一首歌不同 CDN 來源各自緩存
-      const cacheKey = url.origin + url.pathname;
       const cached = await cache.match(cacheKey);
-      const range = request.headers.get('range');
       if (cached) {
-        // 重新構造響應（緩存裡是 CORS 響應，直接交給 no-cors 媒體元素會被拒）
         const buf = await cached.arrayBuffer();
-        if (!range) {
-          return new Response(buf, { status: 200, headers: {
-            'Content-Type': cached.headers.get('Content-Type') || 'audio/mp4',
-            'Accept-Ranges': 'bytes',
-          }});
-        }
-        const m = /bytes=(\d*)-(\d*)/.exec(range);
-        if (m) {
-          let start = m[1] === '' ? buf.byteLength - Number(m[2]) : Number(m[1]);
-          let end = m[2] === '' || m[1] === '' ? buf.byteLength - 1 : Math.min(Number(m[2]), buf.byteLength - 1);
-          start = Math.max(0, start);
-          if (start < buf.byteLength && end >= start) {
-            return new Response(buf.slice(start, end + 1), {
-              status: 206,
-              headers: {
-                'Content-Type': cached.headers.get('Content-Type') || 'audio/mp4',
-                'Content-Range': `bytes ${start}-${end}/${buf.byteLength}`,
+        const type = cached.headers.get('Content-Type') || 'audio/mp4';
+        if (range) {
+          const m = /bytes=(\d*)-(\d*)/.exec(range);
+          if (m) {
+            let st = m[1] === '' ? buf.byteLength - Number(m[2]) : Number(m[1]);
+            let en = m[2] === '' || m[1] === '' ? buf.byteLength - 1 : Math.min(Number(m[2]), buf.byteLength - 1);
+            st = Math.max(0, st);
+            if (st < buf.byteLength && en >= st) {
+              return new Response(buf.slice(st, en + 1), { status: 206, headers: {
+                'Content-Type': type,
+                'Content-Range': `bytes ${st}-${en}/${buf.byteLength}`,
                 'Accept-Ranges': 'bytes',
-              },
-            });
+              }});
+            }
           }
         }
         return new Response(buf, { status: 200, headers: {
-          'Content-Type': cached.headers.get('Content-Type') || 'audio/mp4',
-          'Accept-Ranges': 'bytes',
+          'Content-Type': type, 'Accept-Ranges': 'bytes',
         }});
       }
-      // 無緩存：播放走原始請求（媒體元素是 no-cors，不能把 CORS 響應
-      // 直接交給它，否則瀏覽器判格式錯誤）；完整檔案另行後台下載緩存，
-      // 下次播放走本地。緩存失敗不影響本次播放。
+      // 無緩存：後台完整下載緩存；播放請求原樣轉發
       event.waitUntil((async () => {
         try {
           const full = await fetch(cacheKey);
@@ -126,7 +117,8 @@ self.addEventListener('fetch', (event) => {
           }
         } catch {}
       })());
-      return fetch(request);
+      // 轉發須保留 no-cors 模式，否則 Android Chrome 判媒體格式錯誤
+      return fetch(request.url, { mode: 'no-cors', headers: range ? { Range: range } : {} });
     })());
     return;
   }
