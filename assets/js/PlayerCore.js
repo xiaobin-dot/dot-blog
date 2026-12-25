@@ -450,6 +450,30 @@ function getMimeType(src) {
  * @param {number} startIndex 起始 source index
  * @param {number} resumeTime 載入後要恢復的播放位置（秒）
  */
+// 音頻緩存（頁面層）：首次播放後後台完整下載存入 Cache Storage，
+// 下次播放直接用本地 Blob，不走 CDN。播放請求本身不經 SW 攔截
+// （Android Chrome 經 SW 轉發媒體請求會報格式錯誤，2026-12-25 實測）。
+const AUDIO_CACHE_NAME = 'blog-audio-v4';
+let currentBlobUrl = null;
+async function cacheTrackInBackground(url) {
+    try {
+        if (!('caches' in window)) return;
+        const cache = await caches.open(AUDIO_CACHE_NAME);
+        if (await cache.match(url)) return;
+        const resp = await fetch(url);
+        if (resp && resp.status === 200) await cache.put(url, resp);
+    } catch { /* 緩存失敗不影響播放 */ }
+}
+async function getCachedBlobUrl(url) {
+    try {
+        if (!('caches' in window)) return null;
+        const cache = await caches.open(AUDIO_CACHE_NAME);
+        const hit = await cache.match(url);
+        if (!hit) return null;
+        return URL.createObjectURL(await hit.blob());
+    } catch { return null; }
+}
+
 function setTrackSources(track, startIndex = 0, resumeTime = 0) {
     currentSources = (Array.isArray(track?.sources) ? track.sources : [])
         .filter(isAllowedAudioUrl);
@@ -460,6 +484,24 @@ function setTrackSources(track, startIndex = 0, resumeTime = 0) {
     if (currentSources.length === 0) return false;
     const sourceEl = document.createElement('source');
     sourceEl.src = currentSources[currentSourceIndex];
+    // 有本地緩存就換成本地 Blob 播放；沒有就後台下載緩存供下次用
+    const srcUrl = currentSources[currentSourceIndex];
+    getCachedBlobUrl(srcUrl).then(blobUrl => {
+        if (blobUrl && currentSources[currentSourceIndex] === srcUrl && audio.paused) {
+            if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+            currentBlobUrl = blobUrl;
+            const t = audio.currentTime || 0;
+            sourceEl.src = blobUrl;
+            audio.load();
+            if (t > 0) audio.addEventListener('loadedmetadata', function r() {
+                audio.removeEventListener('loadedmetadata', r);
+                try { audio.currentTime = t; } catch {}
+            });
+            if (shouldAutoplay) audio.play().catch(() => {});
+        } else {
+            cacheTrackInBackground(srcUrl);
+        }
+    });
     const mime = getMimeType(currentSources[currentSourceIndex]);
     if (mime) sourceEl.type = mime;
     audio.appendChild(sourceEl);
