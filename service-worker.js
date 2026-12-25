@@ -85,8 +85,14 @@ self.addEventListener('fetch', (event) => {
       const cached = await cache.match(cacheKey);
       const range = request.headers.get('range');
       if (cached) {
-        if (!range) return cached;
+        // 重新構造響應（緩存裡是 CORS 響應，直接交給 no-cors 媒體元素會被拒）
         const buf = await cached.arrayBuffer();
+        if (!range) {
+          return new Response(buf, { status: 200, headers: {
+            'Content-Type': cached.headers.get('Content-Type') || 'audio/mp4',
+            'Accept-Ranges': 'bytes',
+          }});
+        }
         const m = /bytes=(\d*)-(\d*)/.exec(range);
         if (m) {
           let start = m[1] === '' ? buf.byteLength - Number(m[2]) : Number(m[1]);
@@ -103,24 +109,24 @@ self.addEventListener('fetch', (event) => {
             });
           }
         }
-        return cached;
+        return new Response(buf, { status: 200, headers: {
+          'Content-Type': cached.headers.get('Content-Type') || 'audio/mp4',
+          'Accept-Ranges': 'bytes',
+        }});
       }
-      // 無緩存：請求完整檔案，流式返回，後台緩存副本
-      // 完整請求失敗時退回原始請求（保留 Range），保證能播優先於緩存
-      let response;
-      try {
-        response = await fetch(cacheKey);
-        if (!response || response.status !== 200) throw new Error('full fetch failed');
-      } catch {
-        return fetch(request);
-      }
-      if (response && response.status === 200) {
-        const copy = response.clone();
-        event.waitUntil(
-          cache.put(cacheKey, copy).then(() => trimAudioCache(cache)).catch(() => {})
-        );
-      }
-      return response;
+      // 無緩存：播放走原始請求（媒體元素是 no-cors，不能把 CORS 響應
+      // 直接交給它，否則瀏覽器判格式錯誤）；完整檔案另行後台下載緩存，
+      // 下次播放走本地。緩存失敗不影響本次播放。
+      event.waitUntil((async () => {
+        try {
+          const full = await fetch(cacheKey);
+          if (full && full.status === 200) {
+            await cache.put(cacheKey, full);
+            await trimAudioCache(cache);
+          }
+        } catch {}
+      })());
+      return fetch(request);
     })());
     return;
   }
