@@ -30,37 +30,7 @@ alter table public.play_logs enable row level security;
 
 revoke all on table public.play_logs from anon, authenticated;
 
-create or replace function public.increment_play(
-  p_user_id text,
-  p_song_id text,
-  p_title text
-)
-returns void
-language plpgsql
-security definer
-set search_path = public
-as $$
-begin
-  -- 資料庫層校驗（防灌水）：即使 anon key 外洩繞過網站 API，
-  -- 也只能寫入合法格式的 user_id 和歌單內的 song_id
-  if p_user_id !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' then
-    raise exception 'invalid user_id';
-  end if;
-  if p_song_id !~ '^s([0-9]|1[0-9]|2[0-3])$' then
-    raise exception 'invalid song_id';
-  end if;
-  if length(p_title) > 200 then
-    raise exception 'title too long';
-  end if;
-  insert into public.play_logs (user_id, song_id, title, plays, last_played)
-  values (p_user_id, p_song_id, p_title, 1, now())
-  on conflict (user_id, song_id) do update
-    set plays = play_logs.plays + 1,
-        title = excluded.title,
-        last_played = now()
-    where play_logs.last_played < now() - interval '30 seconds';
-end;
-$$;
+-- increment_play 見下方四參數版（含 IP 限流），舊三參數版已移除
 
 create or replace function public.get_global_play_counts()
 returns table (song_id text, total_plays bigint)
@@ -74,9 +44,7 @@ as $$
   group by song_id;
 $$;
 
-revoke all on function public.increment_play(text, text, text) from public;
 revoke all on function public.get_global_play_counts() from public;
-grant execute on function public.increment_play(text, text, text) to anon;
 grant execute on function public.get_global_play_counts() to anon;
 
 -- 聯絡表單：留言表 + 受限寫入函數
