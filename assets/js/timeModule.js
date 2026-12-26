@@ -4,7 +4,7 @@ function updateLunarDate() {
     const now = new Date();
     const lunarElement = document.getElementById('lunar-date');
     
-    // 程式夥伴修正：改為使用實例化的物件名稱
+    // 改為使用實例化的物件名稱
     const converter = window.calendarConverterInstance; 
 
     if (typeof converter === 'undefined') {

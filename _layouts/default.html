@@ -107,10 +107,10 @@
         // 1. 初始化模組 (保持不變)
         document.addEventListener('DOMContentLoaded', initializeGamificationModule);
 
-        console.log("程式夥伴: 遊戲化模組已在 Base Layout 中啟動。");
+        console.log("網站: 遊戲化模組已在 Base Layout 中啟動。");
         
         //===========================================
-        // 程式夥伴: 遊戲化儀錶板展開/收起與狀態保存邏輯 (START)
+        // 網站: 遊戲化儀錶板展開/收起與狀態保存邏輯 (START)
         // ===========================================
         document.addEventListener('DOMContentLoaded', () => {
             const headerToggle = document.getElementById('game-header-toggle');
@@ -210,7 +210,7 @@
         // 確保 DOM 載入後才設置 Modal
         document.addEventListener('DOMContentLoaded', setupCheckInModal);
         // ===========================================
-        // 程式夥伴: 閱讀計分邏輯 (確保在模組環境中啟動)
+        // 網站: 閱讀計分邏輯 (確保在模組環境中啟動)
         // 條件檢查必須使用 Liquid 判斷是否為文章頁面
         // ===========================================
         
@@ -319,7 +319,7 @@
                     // ⭐️ 確保啟動時先呼叫一次，以顯示初始狀態
                     updateProgressBar(); 
                     readTimerInterval = setInterval(trackReadingTime, 1000);
-                    console.log("程式夥伴: 文章閱讀計時器已啟動。");
+                    console.log("網站: 文章閱讀計時器已啟動。");
                 }
             }
 
@@ -330,7 +330,7 @@
                     secondsAccumulator = 0;
                     // ⭐️ 暫停時重置進度條，避免切換標籤頁回來時寬度突變
                     updateProgressBar(); 
-                    console.log("程式夥伴: 文章閱讀計時器已停止，累積秒數已清零。");
+                    console.log("網站: 文章閱讀計時器已停止，累積秒數已清零。");
                 }
             }
             

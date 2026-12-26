@@ -390,7 +390,7 @@ function loadStats() {
         const today = new Date().toLocaleDateString('en-CA');
         if (stats.daily.last_reset !== today) {
             stats.daily = defaultStats().daily;
-            console.log("程式夥伴: 每日積分已重置！");
+            console.log("網站: 每日積分已重置！");
         }
     } catch (e) {
         console.error("載入遊戲化數據失敗:", e);
@@ -963,7 +963,7 @@ export function initializeGamificationModule() {
     gamificationInitialized = true;
     loadStats();
     updateUI();
-    console.log("程式夥伴: 遊戲化模組已啟動。");
+    console.log("網站: 遊戲化模組已啟動。");
 }
 
 /**
