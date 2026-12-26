@@ -2,7 +2,7 @@
 // 未登入照舊 local；登入後拉雲端、衝突取總分高者、計分防抖上雲
 const SUPABASE_URL = 'https://zdpwaixkjzzukprcpkfi.supabase.co';
 // anon key 為公開設計，權限由 RLS 控制（只能讀寫自己那行）
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpkcHdhaXhranp6dWtwcmNwa2ZpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY2MTk5ODksImV4cCI6MjA4MjE5NTk4OX0.9wY4bA_zfH4Hq-0dUoVwF9jXv5c6n8p2qR7sT1uW3yA';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpkcHdhaXhranp6dWtwcmNwa2ZpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMzM3NjQsImV4cCI6MjExMjgwOTc2NH0.QkwB3RwFH29oZRxJ6cL62fYmVRqStqnC_kblTvpK1Zc';
 let session = null;
 try { session = JSON.parse(localStorage.getItem('sb_session') || 'null'); } catch {}
 
