@@ -401,12 +401,21 @@ function loadStats() {
 /**
  * @description 將統計數據儲存到 LocalStorage。
  */
+let cloudSyncTimer = null;
 function saveStats() {
     try {
         localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(stats));
     } catch (e) {
         console.error("儲存遊戲化數據失敗:", e);
     }
+    // 登入狀態下防抖上雲（5 秒內多次計分只同步一次）
+    clearTimeout(cloudSyncTimer);
+    cloudSyncTimer = setTimeout(async () => {
+        try {
+            const { currentUser, pushCloudStats } = await import('./authSync.js');
+            if (currentUser()) await pushCloudStats(stats);
+        } catch { /* 同步失敗不影響本地計分 */ }
+    }, 5000);
 }
 
 // ===================================
@@ -964,6 +973,21 @@ export function initializeGamificationModule() {
     loadStats();
     updateUI();
     console.log("網站: 遊戲化模組已啟動。");
+    // 登入狀態下拉雲端積分合併（衝突取總分高者，首次登入遷移上傳）
+    (async () => {
+        try {
+            const { currentUser, pullCloudStats, pushCloudStats, mergeStats } = await import('./authSync.js');
+            if (!currentUser()) return;
+            const cloud = await pullCloudStats();
+            const { result, action } = mergeStats(stats, cloud);
+            if (action === 'cloud-wins') {
+                stats = sanitizeStats(result);
+                saveStats(); updateUI();
+            } else {
+                await pushCloudStats(stats);
+            }
+        } catch { /* 雲同步失敗保留本地 */ }
+    })();
 }
 
 /**

@@ -124,3 +124,17 @@ grant execute on function public.increment_play(text,text,text,text) to anon;
 -- 留言 90 天自動刪除（已在線上以 pg_cron 排程：每週日 03:00）
 -- select cron.schedule('cleanup-contact-messages', '0 3 * * 0',
 --   $$delete from public.contact_messages where created_at < now() - interval '90 days'$$);
+
+-- 帳號積分雲端：每人一行，RLS 鎖死只能讀寫自己
+create table if not exists public.user_stats (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  stats jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.user_stats enable row level security;
+create policy "own stats select" on public.user_stats
+  for select using (auth.uid() = user_id);
+create policy "own stats insert" on public.user_stats
+  for insert with check (auth.uid() = user_id);
+create policy "own stats update" on public.user_stats
+  for update using (auth.uid() = user_id) with check (auth.uid() = user_id);

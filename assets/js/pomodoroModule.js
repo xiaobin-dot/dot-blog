@@ -186,6 +186,8 @@ function pauseTimer() {
     if (endAt !== null) {
         settleScore(Math.min(now, endAt));
         remainingSeconds = Math.max(0, Math.ceil((endAt - now) / 1000));
+        // 已到期但 tick 被背景延遲時，直接完成回合而非停在 00:00
+        if (now >= endAt) { finishSession(); return; }
     }
     clearInterval(timerInterval);
     timerInterval = null;
