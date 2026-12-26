@@ -506,7 +506,8 @@ function setTrackSources(track, startIndex = 0, resumeTime = 0) {
             if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
             currentBlobUrl = blobUrl;
             sourceEl.src = blobUrl;
-        } else {
+        } else if (shouldAutoplay) {
+            // 僅在使用者實際播放時才背景緩存，初始化預載不耗流量
             cacheTrackInBackground(srcUrl);
         }
         if (shouldAutoplay || resumeTime > 0) audio.load();
