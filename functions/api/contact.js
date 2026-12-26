@@ -29,6 +29,9 @@ export async function onRequestPost({ request, env }) {
   if (hits.length >= 3) return json({ error: 'Too many requests' }, 429);
   hits.push(now); rateMap.set(ip, hits);
 
+  // 解析前先限本文大小（16KB 足夠留言），避免超大請求耗資源
+  const len = Number(request.headers.get('content-length') || 0);
+  if (len > 16384) return json({ error: 'Payload too large' }, 413);
   let body;
   try { body = await request.json(); } catch { return json({ error: 'Bad request' }, 400); }
   // 蜜罐：正常訪客看不到的欄位被填 = 機器人，假裝成功不存入

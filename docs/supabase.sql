@@ -120,3 +120,7 @@ end;
 $$;
 revoke all on function public.increment_play(text,text,text,text) from public;
 grant execute on function public.increment_play(text,text,text,text) to anon;
+
+-- 留言 90 天自動刪除（已在線上以 pg_cron 排程：每週日 03:00）
+-- select cron.schedule('cleanup-contact-messages', '0 3 * * 0',
+--   $$delete from public.contact_messages where created_at < now() - interval '90 days'$$);
