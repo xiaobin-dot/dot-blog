@@ -66,7 +66,7 @@ noindex: true
         </footer>
 
         {% if page.date %}{% comment %} 分享按鈕：只出現在文章頁，方便讀者轉發到社媒 {% endcomment %}
-        <div class="share-buttons" style="margin:1em 0;display:flex;gap:.5em;flex-wrap:wrap;align-items:center">
+        <div class="share-buttons" style="clear:both;margin:1em 0;display:flex;gap:.5em;flex-wrap:wrap;align-items:center">
           <span>分享：</span>
           <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="分享到 Facebook"><i class="fab fa-facebook"></i> Facebook</a>
           <a href="https://twitter.com/intent/tweet?text={{ page.title | url_encode }}&amp;url={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="分享到 X"><i class="fab fa-x-twitter"></i> X</a>
