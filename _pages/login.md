@@ -24,9 +24,10 @@ import { signUp, signIn, signOut, currentUser } from '/assets/js/authSync.js';
 const form = document.getElementById('auth-form');
 const msg = document.getElementById('auth-msg');
 const outBtn = document.getElementById('signout-btn');
-function refresh() {
+function refresh(keepMsg) {
   const u = currentUser();
-  msg.textContent = u ? ('已登入：' + u.email) : '';
+  // keepMsg 時保留剛顯示的成功/失敗訊息，不被「已登入」蓋掉
+  if (!keepMsg) msg.textContent = u ? ('已登入：' + u.email) : '';
   outBtn.hidden = !u;
 }
 form.addEventListener('submit', async (e) => {
@@ -45,7 +46,7 @@ form.addEventListener('submit', async (e) => {
       location.reload();
     }
   } catch (err) { msg.textContent = '失敗：' + err.message; }
-  refresh();
+  refresh(true);
 });
 outBtn.addEventListener('click', () => { signOut(); refresh(); });
 refresh();

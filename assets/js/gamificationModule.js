@@ -414,7 +414,11 @@ function saveStats() {
         try {
             const { currentUser, pushCloudStats } = await import('./authSync.js');
             if (currentUser()) await pushCloudStats(stats);
-        } catch { /* 同步失敗不影響本地計分 */ }
+        } catch (e) {
+            // 同步失敗必須出聲：本地分數還在，但先別清緩存
+            console.error("網站: 積分雲同步失敗:", e);
+            displayNotification('⚠️ 積分雲同步失敗，本地分數還在，先別清緩存', 'achievement');
+        }
     }, 5000);
 }
 
@@ -986,7 +990,12 @@ export function initializeGamificationModule() {
             } else {
                 await pushCloudStats(stats);
             }
-        } catch { /* 雲同步失敗保留本地 */ }
+            console.log("網站: 積分雲同步完成（" + action + "）");
+        } catch (e) {
+            // 雲同步失敗保留本地，並明確提示，避免誤以為已上雲
+            console.error("網站: 積分雲同步失敗:", e);
+            displayNotification('⚠️ 積分雲同步失敗：' + e.message + '（本地分數還在，先別清緩存）', 'achievement');
+        }
     })();
 }
 
