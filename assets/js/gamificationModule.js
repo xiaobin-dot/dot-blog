@@ -381,9 +381,22 @@ function sanitizeStats(parsed) {
 /**
  * @description 從 LocalStorage 載入統計數據（經 schema 驗證後合併預設）。
  */
+// 帳號分區：登入用 game_stats_<uid>，未登入用 game_stats，防切帳號串分
+function statsKey() {
+    try {
+        const s = JSON.parse(localStorage.getItem('sb_session') || 'null');
+        if (s?.user?.id) return CONFIG.STORAGE_KEY + '_' + s.user.id;
+    } catch {}
+    return CONFIG.STORAGE_KEY;
+}
 function loadStats() {
     try {
-        const savedStats = localStorage.getItem(CONFIG.STORAGE_KEY);
+        let savedStats = localStorage.getItem(statsKey());
+        // 首次登入遷移：分區無資料但共用區有，搬過去（只搬一次）
+        if (!savedStats && statsKey() !== CONFIG.STORAGE_KEY) {
+            savedStats = localStorage.getItem(CONFIG.STORAGE_KEY);
+            if (savedStats) localStorage.removeItem(CONFIG.STORAGE_KEY);
+        }
         stats = savedStats ? sanitizeStats(JSON.parse(savedStats)) : defaultStats();
 
         // 每日重置檢查 (0:00 自動重置)
@@ -404,7 +417,7 @@ function loadStats() {
 let cloudSyncTimer = null;
 function saveStats() {
     try {
-        localStorage.setItem(CONFIG.STORAGE_KEY, JSON.stringify(stats));
+        localStorage.setItem(statsKey(), JSON.stringify(stats));
     } catch (e) {
         console.error("儲存遊戲化數據失敗:", e);
     }
