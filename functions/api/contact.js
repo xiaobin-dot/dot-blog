@@ -32,8 +32,12 @@ export async function onRequestPost({ request, env }) {
   // 解析前先限本文大小（16KB 足夠留言），避免超大請求耗資源
   const len = Number(request.headers.get('content-length') || 0);
   if (len > 16384) return json({ error: 'Payload too large' }, 413);
+  // 實際讀取位元組再驗一次，防 Content-Length 缺失或偽造
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).length > 16384) return json({ error: 'Payload too large' }, 413);
   let body;
-  try { body = await request.json(); } catch { return json({ error: 'Bad request' }, 400); }
+  try { body = JSON.parse(raw); } catch { return json({ error: 'Bad request' }, 400); }
+  if (!body || typeof body !== 'object') return json({ error: 'Bad request' }, 400);
   // 蜜罐：正常訪客看不到的欄位被填 = 機器人，假裝成功不存入
   if (body.website) return json({ ok: true });
 

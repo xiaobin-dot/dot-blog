@@ -986,6 +986,9 @@ export function initializeGamificationModule() {
             const { result, action } = mergeStats(stats, cloud);
             if (action === 'cloud-wins') {
                 stats = sanitizeStats(result);
+                // 雲端快照可能是昨天的，合併後再做一次每日重置檢查
+                const today = new Date().toLocaleDateString('en-CA');
+                if (stats.daily.last_reset !== today) stats.daily = defaultStats().daily;
                 saveStats(); updateUI();
             } else {
                 await pushCloudStats(stats);
