@@ -126,7 +126,7 @@
                 try { savedState = localStorage.getItem(STATE_KEY); } catch (e) {}
                 
                 // 如果 localStorage 記錄了 'collapsed' 狀態，則在載入時應用它
-                if (savedState === 'collapsed' || (!savedState && window.innerWidth <= 600)) {
+                if (savedState === 'collapsed' || (!savedState)) {
                     content.classList.add('collapsed'); 
                     collapseIcon.classList.add('rotated'); 
                 } 

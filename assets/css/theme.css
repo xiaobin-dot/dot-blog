@@ -322,3 +322,6 @@ body.night-mode #weather-info, body.dark-theme #weather-info {
 body, .page__footer {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+/* 頂欄選單 hover 後不殘留黑底：主題的 hover 背景在移走後應恢復透明 */
+.greedy-nav .visible-links a:not(:hover) { background: transparent; }
