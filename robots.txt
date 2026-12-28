@@ -104,3 +104,9 @@ Disallow: /
 
 User-agent: ia_archiver
 Disallow: /
+
+User-agent: tphotobot
+Disallow: /
+
+User-agent: LeadBBot
+Disallow: /
