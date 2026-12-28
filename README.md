@@ -1,6 +1,6 @@
 # 小寫博客
 
-以 Jekyll + Minimal Mistakes 主題建置的個人部落格，部署在 Cloudflare Pages，
+以 Jekyll + Minimal Mistakes 主題建置的個人部落格，部署在 Cloudflare Pages（quietdot.dev），
 附音樂播放器、時鐘／番茄鐘、遊戲化簽到、播放統計、帳號登入與積分雲同步等功能。
 
 ## 架構

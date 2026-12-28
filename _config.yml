@@ -5,7 +5,7 @@ description: >-
   記錄思考、創作與探索的足跡。
 baseurl: ""
 # 上傳前必改：改成新站的正式網址
-url: "https://dot-blog.pages.dev"
+url: "https://quietdot.dev"
 
 remote_theme: "mmistakes/minimal-mistakes@81f00a619fafea2f2d457da8be4788edf06a90be" # 4.28.1 pinned by commit
 
