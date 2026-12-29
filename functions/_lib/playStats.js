@@ -75,7 +75,7 @@ export function getSupabaseClient(env) {
   const url = env?.SUPABASE_URL;
   // 寫入 RPC 只授權 service_role，anon 已撤權防直調繞過限流。
   // service key 只存 Cloudflare Secret；anon 僅作變數缺失兜底。
-  const key = (env?.SUPABASE_SERVICE_KEY || "").trim() || (env?.SUPABASE_ANON_KEY || "").trim();
+  const key = (env?.SUPABASE_SERVICE_KEY || "").trim();
   if (!url || !key) return null;
   let parsed;
   try {
