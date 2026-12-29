@@ -389,7 +389,12 @@ function statsKey() {
     } catch {}
     return CONFIG.STORAGE_KEY;
 }
+let loadedUid = null; // 載入時的帳號 UID，保存只寫回該分區，防跨分頁切帳號串分
+function currentUid() {
+    try { return JSON.parse(localStorage.getItem('sb_session') || 'null')?.user?.id || null; } catch { return null; }
+}
 function loadStats() {
+    loadedUid = currentUid();
     try {
         let savedStats = localStorage.getItem(statsKey());
         // 首次登入遷移：分區無資料但共用區有，搬過去（只搬一次）
@@ -417,7 +422,7 @@ function loadStats() {
 let cloudSyncTimer = null;
 function saveStats() {
     try {
-        localStorage.setItem(statsKey(), JSON.stringify(stats));
+        localStorage.setItem(loadedUid ? CONFIG.STORAGE_KEY + '_' + loadedUid : CONFIG.STORAGE_KEY, JSON.stringify(stats));
     } catch (e) {
         console.error("儲存遊戲化數據失敗:", e);
     }
@@ -426,7 +431,7 @@ function saveStats() {
     cloudSyncTimer = setTimeout(async () => {
         try {
             const { currentUser, pushCloudStats } = await import('./authSync.js');
-            if (currentUser()) await pushCloudStats(stats);
+            if (currentUser() && currentUser().id === loadedUid) await pushCloudStats(stats);
         } catch (e) {
             // 同步失敗必須出聲：本地分數還在，但先別清緩存
             console.error("網站: 積分雲同步失敗:", e);
