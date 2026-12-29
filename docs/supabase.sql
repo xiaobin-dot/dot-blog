@@ -78,7 +78,7 @@ begin
 end;
 $$;
 revoke all on function public.submit_contact_message(text,text,text,text) from public;
-grant execute on function public.submit_contact_message(text,text,text,text) to anon;
+grant execute on function public.submit_contact_message(text,text,text,text) to service_role;
 
 
 -- 資料庫層 IP 限流：同一 IP 雜湊每分鐘最多 10 次統計
@@ -119,7 +119,7 @@ begin
 end;
 $$;
 revoke all on function public.increment_play(text,text,text,text) from public;
-grant execute on function public.increment_play(text,text,text,text) to anon;
+grant execute on function public.increment_play(text,text,text,text) to service_role;
 
 -- 留言 90 天自動刪除（已在線上以 pg_cron 排程：每週日 03:00）
 -- select cron.schedule('cleanup-contact-messages', '0 3 * * 0',
