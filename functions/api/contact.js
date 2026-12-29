@@ -48,15 +48,15 @@ export async function onRequestPost({ request, env }) {
   if (!name || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return json({ error: 'Invalid fields' }, 400);
   }
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_KEY) return json({ error: 'Service unavailable' }, 503);
+  if (!env.SUPABASE_URL || !(env.SUPABASE_SERVICE_KEY || env.SUPABASE_ANON_KEY)) return json({ error: 'Service unavailable' }, 503);
 
   // 透過受限 RPC 寫入（資料庫層再驗證一次，anon 無法直接讀寫表）
   const res = await fetch(`${env.SUPABASE_URL}/rest/v1/rpc/submit_contact_message`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      apikey: env.SUPABASE_SERVICE_KEY,
-      Authorization: `Bearer ${env.SUPABASE_SERVICE_KEY}`,
+      apikey: (env.SUPABASE_SERVICE_KEY || env.SUPABASE_ANON_KEY),
+      Authorization: `Bearer ${(env.SUPABASE_SERVICE_KEY || env.SUPABASE_ANON_KEY)}`,
     },
     body: JSON.stringify({ p_name: name, p_email: email, p_subject: subject, p_message: message }),
   });
