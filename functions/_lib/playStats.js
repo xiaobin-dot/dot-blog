@@ -74,7 +74,7 @@ export function isSameOriginRequest(request) {
 export function getSupabaseClient(env) {
   const url = env?.SUPABASE_URL;
   // 寫入 RPC 只授權 service_role，anon 已撤權防直調繞過限流。
-  // service key 只存 Cloudflare Secret；anon 僅作變數缺失兜底。
+  // service key 只存 Cloudflare Secret；缺少 service key 時直接 503，不降級。
   const key = (env?.SUPABASE_SERVICE_KEY || "").trim();
   if (!url || !key) return null;
   let parsed;
