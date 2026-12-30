@@ -307,7 +307,7 @@ body.night-mode #weather-info, body.dark-theme #weather-info {
 /* 頁尾跟隨音樂主題變色：覆寫主題預設的固定淺灰底，
    背景用卡片色、文字用次要文字色、頂邊用邊框色 */
 .page__footer {
-    background-color: var(--card-bg);
+    background-color: transparent; /* 頁腳透明，透出壁紙 */
     color: var(--secondary-text);
     border-top: 1px solid var(--border-color);
 }
